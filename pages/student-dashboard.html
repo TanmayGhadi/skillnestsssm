@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Dashboard — SKILLNEST Student Skill &amp; Service Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../css/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body class="bg-background font-body-md text-body-md text-on-surface antialiased">
+  <!-- Top App Header -->
+  <header class="fixed top-0 left-0 right-0 h-16 z-50 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] px-4 sm:px-space-lg flex items-center justify-between gap-2">
+    <div class="flex items-center gap-3">
+      <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-on-surface hover:bg-surface-container transition-colors" aria-label="Open sidebar navigation">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+      <a href="../index.html" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shadow-xs">
+          <span class="material-symbols-outlined text-[18px]">hub</span>
+        </div>
+        <span class="font-headline-sm text-headline-sm font-bold text-primary tracking-tight">SKILLNEST</span>
+      </a>
+      <span class="hidden lg:inline-flex items-center px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Student Skill &amp; Service Management</span>
+    </div>
+
+    <div class="flex-1 max-w-md mx-space-xl hidden md:block">
+      <div class="relative flex items-center">
+        <span class="material-symbols-outlined absolute left-3 text-outline">search</span>
+        <input id="header-global-search" class="w-full pl-10 pr-10 py-space-xs rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm outline-none focus:bg-surface-container-lowest transition-colors" placeholder="Find freelancers, services, or skills..." type="text" />
+        <kbd class="absolute right-3 px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">/</kbd>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-space-md">
+      <div class="hidden sm:flex items-center bg-surface-container-low p-1 rounded-full gap-1">
+        <button id="mode-btn-student" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm" type="button">
+          <span class="material-symbols-outlined text-sm leading-none">person_search</span>Client Mode
+        </button>
+        <button id="mode-btn-consultant" class="flex items-center gap-1.5 px-3 py-1 rounded-full text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" type="button">
+          <span class="material-symbols-outlined text-sm leading-none">work</span>Freelancer
+        </button>
+      </div>
+
+      <button id="header-notifications-btn" aria-label="Notifications" class="relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button">
+        <span class="material-symbols-outlined">notifications</span>
+        <span id="header-notif-badge" class="hidden absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-error text-on-error font-label-sm text-[10px] flex items-center justify-center font-bold">0</span>
+      </button>
+
+      <div class="relative">
+        <button id="header-user-menu-btn" type="button" class="flex items-center gap-space-sm pl-1 sm:pl-space-sm rounded-lg hover:bg-surface-container-low py-1 pr-2 transition-colors">
+          <div id="header-user-avatar" class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-xs">SS</div>
+          <div class="hidden xl:flex flex-col text-left">
+            <span id="header-user-name" class="font-label-md text-label-md text-on-surface leading-tight">Loading...</span>
+            <span id="header-user-meta" class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Client</span>
+          </div>
+          <span class="material-symbols-outlined text-outline">expand_more</span>
+        </button>
+        <div id="header-user-dropdown" class="hidden absolute right-0 mt-2 w-52 bg-surface-container-lowest rounded-xl shadow-xl border border-surface-variant py-1.5 z-50">
+          <a href="profile-settings.html" class="flex items-center gap-2 px-4 py-2 text-body-sm text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[18px] text-primary">person</span>Profile &amp; Settings
+          </a>
+          <a href="consultant-dashboard.html" class="flex items-center gap-2 px-4 py-2 text-body-sm text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[18px] text-primary">work</span>Freelancer Dashboard
+          </a>
+          <hr class="my-1 border-surface-variant" />
+          <a href="#" data-action="logout" class="flex items-center gap-2 px-4 py-2 text-body-sm text-error hover:bg-error-container/40">
+            <span class="material-symbols-outlined text-[18px]">logout</span>Log Out
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sn-sidebar fixed left-0 top-16 bottom-0 w-64 z-40 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] flex flex-col justify-between overflow-y-auto">
+    <div class="p-space-md flex flex-col gap-space-xs">
+      <div class="px-space-md py-space-xs text-outline font-label-sm text-label-sm uppercase tracking-wider">Client Navigation</div>
+      <nav class="flex flex-col gap-1">
+        <a aria-current="page" class="flex items-center justify-between px-space-md py-2.5 transition-colors bg-primary-container text-on-primary-container font-semibold rounded-lg" href="student-dashboard.html">
+          <span class="flex items-center gap-space-sm"><span class="material-symbols-outlined">grid_view</span><span class="font-label-md text-label-md">Client Dashboard</span></span>
+        </a>
+        <a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="explore-consultants.html">
+          <span class="flex items-center gap-space-sm"><span class="material-symbols-outlined">person_search</span><span class="font-label-md text-label-md">Find Freelancers</span></span>
+        </a>
+        <a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="my-requests.html">
+          <span class="flex items-center gap-space-sm"><span class="material-symbols-outlined">mark_email_unread</span><span class="font-label-md text-label-md">My Project Requests</span></span>
+          <span id="sidebar-pending-badge" class="hidden px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">0 Pending</span>
+        </a>
+        <a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="consultation-history.html">
+          <span class="flex items-center gap-space-sm"><span class="material-symbols-outlined">history</span><span class="font-label-md text-label-md">Project History</span></span>
+        </a>
+
+        <div class="my-space-xs"><hr class="border-surface-variant" /></div>
+        <div class="px-space-md py-space-xs text-outline font-label-sm text-label-sm uppercase tracking-wider">Freelancer Workspace</div>
+        <a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="consultant-dashboard.html">
+          <span class="flex items-center gap-space-sm"><span class="material-symbols-outlined">work</span><span class="font-label-md text-label-md">Freelancer Dashboard</span></span>
+        </a>
+        <a id="nav-admin-console" class="hidden flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="admin-dashboard.html">
+          <span class="flex items-center gap-space-sm"><span class="material-symbols-outlined">admin_panel_settings</span><span class="font-label-md text-label-md">Admin Console</span></span>
+        </a>
+
+        <div class="my-space-xs"><hr class="border-surface-variant" /></div>
+        <div class="px-space-md py-space-xs text-outline font-label-sm text-label-sm uppercase tracking-wider">Account</div>
+        <a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="notifications.html">
+          <span class="flex items-center gap-space-sm"><span class="material-symbols-outlined">notifications_active</span><span class="font-label-md text-label-md">Notifications</span></span>
+        </a>
+        <a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="profile-settings.html">
+          <span class="flex items-center gap-space-sm"><span class="material-symbols-outlined">settings</span><span class="font-label-md text-label-md">Profile &amp; Settings</span></span>
+        </a>
+        <a href="#" data-action="logout" class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-error hover:bg-error-container/40 transition-colors">
+          <span class="material-symbols-outlined">logout</span><span class="font-label-md text-label-md">Log Out</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-space-md bg-surface-container-low m-space-md rounded-xl">
+      <div class="flex items-center gap-2 mb-1.5">
+        <span class="material-symbols-outlined text-tertiary-container">workspace_premium</span>
+        <span class="font-label-md text-label-md text-on-surface font-semibold">Earn on SKILLNEST</span>
+      </div>
+      <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Have coding, design, or technical skills? Offer services as a student freelancer.</p>
+      <a class="inline-block font-label-sm text-label-sm text-primary font-semibold hover:underline" href="consultant-dashboard.html">Become a Freelancer →</a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="sn-dashboard-shell pl-64 flex flex-col min-h-screen">
+    <section class="w-full bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] px-4 sm:px-space-xl py-space-md flex flex-wrap items-center justify-between gap-space-md mt-16">
+      <div class="flex flex-col gap-0.5">
+        <div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+          <a class="hover:text-on-surface" href="student-dashboard.html">SKILLNEST Marketplace</a><span>/</span><span class="text-primary font-semibold">Client Workspace</span>
+        </div>
+        <div class="font-headline-md text-headline-md text-on-surface font-bold">Client Dashboard</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-space-sm">
+        <a class="px-4 py-2 rounded-lg bg-surface-container text-primary hover:bg-surface-container-high font-label-md text-label-md font-semibold transition-colors flex items-center gap-1.5" href="consultant-dashboard.html">
+          <span class="material-symbols-outlined text-lg leading-none">work</span>Freelancer Dashboard
+        </a>
+        <a class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-label-md text-label-md font-semibold transition-colors flex items-center gap-1.5" href="explore-consultants.html">
+          <span class="material-symbols-outlined text-lg leading-none">search</span>Find Freelancers
+        </a>
+      </div>
+    </section>
+
+    <main class="flex-1 w-full bg-background px-4 sm:px-space-xl py-space-lg">
+      <div class="flex flex-col w-full gap-space-lg">
+        <!-- Welcome & Profile Summary Bar -->
+        <section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+          <div class="flex items-start gap-space-md">
+            <div class="relative shrink-0">
+              <div id="student-welcome-avatar" class="w-16 h-16 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-lg">SS</div>
+              <span class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-primary-container ring-2 ring-surface-container-lowest"></span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-space-sm flex-wrap">
+                <h1 id="student-welcome-name" class="font-headline-lg text-headline-lg text-primary font-bold">Welcome back!</h1>
+                <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Verified Client</span>
+              </div>
+              <p id="student-welcome-meta" class="font-body-md text-body-md text-on-surface-variant">
+                Loading your marketplace profile...
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-space-sm shrink-0">
+            <a class="px-5 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md font-semibold shadow-sm transition-all flex items-center gap-2" href="explore-consultants.html">
+              <span class="material-symbols-outlined text-lg">search</span>Find Freelancers
+            </a>
+            <a class="px-5 py-2.5 rounded-lg bg-secondary-container text-on-secondary-container hover:bg-surface-container font-label-md text-label-md font-semibold transition-all flex items-center gap-2" href="consultation-request.html">
+              <span class="material-symbols-outlined text-lg">add_circle</span>Hire Freelancer
+            </a>
+          </div>
+        </section>
+
+        <!-- Statistics Grid (4 Cards) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+          <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between">
+              <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Project Requests</span>
+              <div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-xl">folder_shared</span>
+              </div>
+            </div>
+            <div class="mt-space-md flex items-baseline justify-between">
+              <span id="kpi-total-requests" class="font-display-lg text-display-lg text-on-surface font-bold">0</span>
+            </div>
+            <span id="kpi-total-sub" class="font-body-sm text-body-sm text-on-surface-variant mt-1">All submitted briefs</span>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between">
+              <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Pending Review</span>
+              <div class="w-9 h-9 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary-container">
+                <span class="material-symbols-outlined text-xl">hourglass_top</span>
+              </div>
+            </div>
+            <div class="mt-space-md flex items-baseline justify-between">
+              <span id="kpi-pending-requests" class="font-display-lg text-display-lg text-tertiary font-bold">0</span>
+              <span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm font-semibold">Awaiting response</span>
+            </div>
+            <span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Pending freelancer response</span>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between">
+              <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Active Projects</span>
+              <div class="w-9 h-9 rounded-lg bg-secondary-container flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-xl">event_available</span>
+              </div>
+            </div>
+            <div class="mt-space-md flex items-baseline justify-between">
+              <span id="kpi-accepted-requests" class="font-display-lg text-display-lg text-primary font-bold">0</span>
+              <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">In Progress</span>
+            </div>
+            <span id="kpi-accepted-sub" class="font-body-sm text-body-sm text-on-surface-variant mt-1">No active projects</span>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between">
+              <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Completed Projects</span>
+              <div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined text-xl">task_alt</span>
+              </div>
+            </div>
+            <div class="mt-space-md flex items-baseline justify-between">
+              <span id="kpi-completed-sessions" class="font-display-lg text-display-lg text-secondary font-bold">0</span>
+              <a href="consultation-history.html" class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold hover:underline">History →</a>
+            </div>
+            <span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Delivered freelancer work</span>
+          </div>
+        </section>
+
+        <!-- Quick Action Banner -->
+        <section class="bg-primary-container text-on-primary-container rounded-xl p-space-lg shadow-sm flex flex-col md:flex-row items-center justify-between gap-space-md relative overflow-hidden">
+          <div class="flex items-start gap-space-md z-10">
+            <div class="w-12 h-12 rounded-xl bg-surface-container-lowest/15 flex items-center justify-center text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-2xl">device_hub</span>
+            </div>
+            <div class="flex flex-col gap-1 max-w-3xl">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary-fixed animate-ping"></span>
+                <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-primary">SKILLNEST Talent Network Live</span>
+              </div>
+              <p class="font-headline-sm text-headline-sm text-on-primary font-bold">
+                Need a website, API backend, automation script, or technical design?
+              </p>
+              <p class="font-body-sm text-body-sm text-primary-fixed">
+                Browse vetted GPM student freelancers across departments and hire for your next project.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-space-sm z-10 shrink-0 w-full md:w-auto">
+            <a class="w-full md:w-auto px-5 py-2.5 rounded-lg bg-surface-container-lowest text-primary hover:bg-surface-container-low font-label-md text-label-md font-semibold text-center transition-colors shadow-sm" href="explore-consultants.html">
+              Find Freelancers →
+            </a>
+          </div>
+        </section>
+
+        <!-- Recent Project Requests Table Section -->
+        <section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+            <div class="flex flex-col">
+              <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Recent Project Requests</h2>
+              <span class="font-body-sm text-body-sm text-on-surface-variant">Real-time freelancer responses and delivery tracking</span>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-label-sm text-label-sm text-on-surface-variant">Filter:</span>
+              <button data-req-filter="all" class="px-3 py-1 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold" type="button">All (<span id="tab-count-all">0</span>)</button>
+              <button data-req-filter="upcoming" class="px-3 py-1 rounded-full text-on-surface-variant hover:bg-surface-container font-label-sm text-label-sm transition-colors" type="button">Active (<span id="tab-count-upcoming">0</span>)</button>
+              <button data-req-filter="completed" class="px-3 py-1 rounded-full text-on-surface-variant hover:bg-surface-container font-label-sm text-label-sm transition-colors" type="button">Completed (<span id="tab-count-completed">0</span>)</button>
+            </div>
+          </div>
+
+          <div class="sn-table-wrap overflow-x-auto w-full">
+            <table class="w-full text-left font-body-sm text-body-sm min-w-[720px]">
+              <thead>
+                <tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider rounded-lg">
+                  <th class="py-3 px-4 rounded-l-lg">Freelancer</th>
+                  <th class="py-3 px-4">Project / Service</th>
+                  <th class="py-3 px-4">Request Date</th>
+                  <th class="py-3 px-4">Schedule / Slot</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 text-right rounded-r-lg">Action</th>
+                </tr>
+              </thead>
+              <tbody id="recent-requests-tbody" class="divide-y-0">
+                <tr><td colspan="6" class="py-8 text-center text-on-surface-variant">Loading your project requests...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Recommended Student Freelancers Section -->
+        <section class="flex flex-col gap-space-md">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex flex-col">
+              <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Recommended Student Freelancers</h2>
+              <span class="font-body-sm text-body-sm text-on-surface-variant">Top-rated GPM freelancers available for new projects</span>
+            </div>
+            <a class="font-label-md text-label-md text-primary font-semibold hover:underline flex items-center gap-1" href="explore-consultants.html">
+              Find Freelancers →
+            </a>
+          </div>
+          <div id="recommended-consultants-grid" class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+            <div class="sn-skeleton h-56 rounded-2xl"></div>
+            <div class="sn-skeleton h-56 rounded-2xl"></div>
+            <div class="sn-skeleton h-56 rounded-2xl"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="w-full bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] py-space-md px-4 sm:px-space-xl text-on-surface-variant font-body-sm text-body-sm">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-space-md">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
+          <span id="footer-db-status" class="font-medium text-on-surface">SKILLNEST Freelance Marketplace</span>
+          <span class="text-outline">•</span>
+          <span>Student Skill &amp; Service Management</span>
+        </div>
+        <div class="flex items-center gap-space-lg font-label-sm text-label-sm">
+          <a class="hover:text-on-surface transition-colors" href="about.html">About</a>
+          <a class="hover:text-on-surface transition-colors" href="about.html#honor-code">Code of Conduct</a>
+          <a class="hover:text-on-surface transition-colors" href="how-it-works.html">How It Works</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Review Modal -->
+  <div id="feedback-modal" aria-labelledby="feedback-modal-title" aria-modal="true" class="hidden fixed inset-0 bg-[#173F35]/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto" role="dialog">
+    <div class="relative w-full max-w-2xl bg-surface-container-lowest rounded-2xl shadow-2xl border border-surface-variant overflow-hidden flex flex-col my-8 sn-fade-in">
+      <div class="bg-surface-container-low px-6 py-5 border-b border-surface-variant relative">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-xs font-semibold">
+            <span class="material-symbols-outlined text-xs">done_all</span>Completed Project
+          </span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-xs font-medium">
+            <span class="material-symbols-outlined text-xs text-primary">verified</span>Freelancer Review
+          </span>
+        </div>
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-headline-md text-xl md:text-2xl text-on-surface font-bold" id="feedback-modal-title">Review Your Freelancer</h2>
+            <p id="feedback-modal-subtitle" class="font-body-sm text-xs md:text-sm text-on-surface-variant">Project details</p>
+          </div>
+          <button data-close-feedback aria-label="Close modal" class="text-outline hover:text-on-surface p-1.5 rounded-full hover:bg-surface-container transition-colors shrink-0" type="button">
+            <span class="material-symbols-outlined text-xl">close</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 overflow-y-auto max-h-[calc(85vh-160px)] flex flex-col gap-6">
+        <div class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container-low border border-surface-variant">
+          <div class="flex items-center gap-3.5">
+            <div id="feedback-consultant-avatar"></div>
+            <div class="flex flex-col">
+              <span id="feedback-consultant-name" class="font-label-md text-base text-on-surface font-bold">Freelancer</span>
+              <span id="feedback-consultant-meta" class="font-body-sm text-xs text-on-surface-variant">Student Freelancer</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center justify-center p-5 rounded-xl bg-surface-container-lowest border border-surface-variant text-center gap-3">
+          <span class="font-label-sm text-xs uppercase tracking-wider text-on-surface-variant font-semibold">Overall Project Rating</span>
+          <div class="flex items-center gap-1.5">
+            <button data-star-value="1" class="hover:scale-110 transition-transform" type="button" aria-label="1 star"><span class="material-symbols-outlined text-3xl text-[#D9A85B]" style="font-variation-settings:'FILL' 1;">star</span></button>
+            <button data-star-value="2" class="hover:scale-110 transition-transform" type="button" aria-label="2 stars"><span class="material-symbols-outlined text-3xl text-[#D9A85B]" style="font-variation-settings:'FILL' 1;">star</span></button>
+            <button data-star-value="3" class="hover:scale-110 transition-transform" type="button" aria-label="3 stars"><span class="material-symbols-outlined text-3xl text-[#D9A85B]" style="font-variation-settings:'FILL' 1;">star</span></button>
+            <button data-star-value="4" class="hover:scale-110 transition-transform" type="button" aria-label="4 stars"><span class="material-symbols-outlined text-3xl text-[#D9A85B]" style="font-variation-settings:'FILL' 1;">star</span></button>
+            <button data-star-value="5" class="hover:scale-110 transition-transform" type="button" aria-label="5 stars"><span class="material-symbols-outlined text-3xl text-[#D9A85B]" style="font-variation-settings:'FILL' 1;">star</span></button>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/60 text-on-secondary-container font-label-md text-xs font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+            <span id="feedback-rating-label">5.0 - Exceptional Delivery</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2 mt-2">
+            <button data-feedback-tag="Clean Code & Architecture" class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface text-xs font-medium hover:bg-surface-container border border-surface-variant transition-colors" type="button">Clean Code &amp; Architecture</button>
+            <button data-feedback-tag="Clear Communication" class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface text-xs font-medium hover:bg-surface-container border border-surface-variant transition-colors" type="button">Clear Communication</button>
+            <button data-feedback-tag="Practical Code Walkthrough" class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-medium border border-secondary-container transition-colors" type="button">Practical Walkthrough</button>
+            <button data-feedback-tag="Delivered On Time" class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface text-xs font-medium hover:bg-surface-container border border-surface-variant transition-colors" type="button">Delivered On Time</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-3 rounded-lg bg-surface-container-low border border-surface-variant flex flex-col gap-1">
+            <label class="font-label-sm text-xs text-on-surface font-semibold" for="dim-depth">Technical Quality</label>
+            <select id="dim-depth" class="bg-surface-container-lowest rounded px-2 py-1 text-xs font-semibold text-primary">
+              <option value="5" selected>5 / 5 — Excellent</option>
+              <option value="4">4 / 5 — Strong</option>
+              <option value="3">3 / 5 — Good</option>
+              <option value="2">2 / 5 — Fair</option>
+              <option value="1">1 / 5 — Needs Work</option>
+            </select>
+          </div>
+          <div class="p-3 rounded-lg bg-surface-container-low border border-surface-variant flex flex-col gap-1">
+            <label class="font-label-sm text-xs text-on-surface font-semibold" for="dim-approach">Communication</label>
+            <select id="dim-approach" class="bg-surface-container-lowest rounded px-2 py-1 text-xs font-semibold text-primary">
+              <option value="5" selected>5 / 5 — Excellent</option>
+              <option value="4">4 / 5 — Strong</option>
+              <option value="3">3 / 5 — Good</option>
+              <option value="2">2 / 5 — Fair</option>
+              <option value="1">1 / 5 — Needs Work</option>
+            </select>
+          </div>
+          <div class="p-3 rounded-lg bg-surface-container-low border border-surface-variant flex flex-col gap-1">
+            <label class="font-label-sm text-xs text-on-surface font-semibold" for="dim-punctuality">On-Time Delivery</label>
+            <select id="dim-punctuality" class="bg-surface-container-lowest rounded px-2 py-1 text-xs font-semibold text-primary">
+              <option value="5" selected>5 / 5 — Excellent</option>
+              <option value="4">4 / 5 — Strong</option>
+              <option value="3">3 / 5 — Good</option>
+              <option value="2">2 / 5 — Fair</option>
+              <option value="1">1 / 5 — Needs Work</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class="font-label-sm text-xs font-bold uppercase tracking-wider text-on-surface flex justify-between" for="consultant-review-text">
+            <span>Written Client Review</span>
+            <span id="feedback-char-count" class="text-[11px] font-normal text-on-surface-variant">0 / 500 characters</span>
+          </label>
+          <textarea maxlength="500" class="w-full p-3 rounded-lg bg-surface-container-low border border-surface-variant text-on-surface font-body-sm text-sm outline-none focus:ring-1 focus:ring-primary focus:bg-surface-container-lowest transition-all" id="consultant-review-text" placeholder="Share how this freelancer helped deliver your project..." rows="3"></textarea>
+          <label class="flex items-center gap-2 cursor-pointer pt-1">
+            <input id="feedback-public-checkbox" checked class="w-4 h-4 rounded accent-[#005b44]" type="checkbox" />
+            <span class="font-body-sm text-xs text-on-surface-variant">Display review publicly on Freelancer Profile</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="bg-surface-container-low px-6 py-4 border-t border-surface-variant flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 text-xs text-on-surface-variant">
+          <span class="material-symbols-outlined text-primary text-base">stars</span>
+          <span>Grants <strong>+15 Reputation Points</strong> for verified feedback</span>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <button data-close-feedback class="px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-xs font-semibold transition-colors" type="button">Cancel</button>
+          <button id="submit-feedback-btn" class="px-5 py-2 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5" type="button">
+            <span class="material-symbols-outlined text-base">verified</span>Submit Review
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/student.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.SkillnestStudent.initStudentDashboard();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+/admin/login   /pages/admin-login.html      200
+/admin/login/  /pages/admin-login.html      200
+/admin         /pages/admin-dashboard.html  200
+/admin/        /pages/admin-dashboard.html  200
+/login         /pages/login.html            200
+/register      /pages/register.html         200

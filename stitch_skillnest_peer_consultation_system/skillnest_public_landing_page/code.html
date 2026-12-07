@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-primary-fixed-variant":"#00513c","surface-bright":"#f2fcf2","surface-variant":"#dbe5dc","surface-container-highest":"#dbe5dc","surface-container-low":"#ecf6ed","on-secondary-fixed-variant":"#274e43","error-container":"#ffdad6","inverse-primary":"#8ad6b7","on-secondary-container":"#456c60","tertiary-fixed-dim":"#f1be6f","inverse-surface":"#29332c","primary-fixed":"#a6f2d3","surface-dim":"#d3ddd3","primary":"#005b44","surface-container-high":"#e1ebe1","secondary-fixed":"#c1ecdd","on-primary":"#ffffff","error":"#ba1a1a","secondary":"#3f665a","surface-tint":"#196b52","on-tertiary-container":"#ffe3be","on-primary-container":"#aaf7d7","on-surface-variant":"#3f4944","primary-fixed-dim":"#8ad6b7","on-secondary":"#ffffff","tertiary":"#6c4800","tertiary-container":"#886019","on-surface":"#151e18","surface-container-lowest":"#ffffff","background":"#f2fcf2","primary-container":"#26745b","outline-variant":"#bec9c2","on-tertiary-fixed":"#281800","secondary-container":"#c1ecdd","tertiary-fixed":"#ffddaf","on-tertiary-fixed-variant":"#614000","inverse-on-surface":"#e9f3ea","outline":"#6f7974","on-error-container":"#93000a","on-tertiary":"#ffffff","surface":"#f2fcf2","surface-container":"#e6f1e7","on-error":"#ffffff","on-primary-fixed":"#002116","on-background":"#151e18","on-secondary-fixed":"#002019","secondary-fixed-dim":"#a6cfc1"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xl":"2.5rem","gutter":"1.5rem","space-lg":"1.5rem","space-md":"1rem","space-xs":"0.25rem","margin":"2rem","space-sm":"0.5rem","margin-mobile":"1rem","gutter-mobile":"1rem"},"fontFamily":{"headline-md":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"body-sm":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"body-lg":["Inter"],"body-md":["Inter"]},"fontSize":{"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.03em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"700"}],"label-md":["13px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"0em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"400"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","letterSpacing":"0em","fontWeight":"400"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 w-full px-gutter max-w-7xl mx-auto flex items-center justify-between"><a class="flex items-center gap-space-sm group" data-path="home" href="#"><div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shadow-sm transition-transform group-hover:scale-105"><span class="material-symbols-outlined text-[22px]">hub</span></div><span class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold">SKILLNEST</span></a><nav class="hidden lg:flex items-center gap-space-md" data-active-classes="text-primary font-label-md bg-secondary-container rounded-lg px-3 py-1.5"><a aria-current="page" class="transition-colors text-primary font-label-md bg-secondary-container rounded-lg px-3 py-1.5" data-path="home" href="#">Home</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-colors" data-path="explore-consultants" href="#">Explore Consultants</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-colors" data-path="how-it-works" href="#">How It Works</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-colors" data-path="skill-categories" href="#">Skill Categories</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-colors" data-path="about" href="#">About</a></nav><div class="flex items-center gap-space-sm"><a class="font-label-md text-label-md text-on-surface hover:text-primary px-space-md py-2 transition-colors" data-path="login" href="#">Log In</a><a class="font-label-md text-label-md bg-primary-container text-on-primary hover:bg-primary transition-all duration-200 px-space-md py-2.5 rounded-lg font-semibold shadow-sm" data-path="join-skillnest" href="#">Join SKILLNEST</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
+<!-- Top Ambient Glow Field -->
+<div class="relative w-full overflow-hidden">
+<div class="absolute -top-40 right-10 w-[550px] h-[550px] rounded-full bg-primary-fixed/25 blur-3xl pointer-events-none"></div>
+<div class="absolute top-80 -left-20 w-[420px] h-[420px] rounded-full bg-secondary-fixed/30 blur-3xl pointer-events-none"></div>
+<!-- Hero Section -->
+<section class="relative w-full px-gutter max-w-7xl mx-auto pt-space-md lg:pt-space-xl pb-space-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<!-- Left Hero Copy -->
+<div class="lg:col-span-7 flex flex-col items-start">
+<!-- Eyebrow Badge -->
+<div class="inline-flex items-center gap-space-xs px-3.5 py-1.5 rounded-full bg-surface-container-high text-primary mb-space-md shadow-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm tracking-wide">Autonomous &amp; MSBTE Affiliated Peer Mesh • 100% Free Campus Tutoring</span>
+</div>
+<!-- Main Heading -->
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight font-bold max-w-2xl text-left leading-[1.12]">
+            Learn from Students.<br/>
+<span class="text-on-surface">Grow with Students.</span>
+</h1>
+<!-- Supporting Text -->
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-space-md max-w-xl leading-relaxed">
+            Find the right guidance, connect with experienced student consultants, and build your practical skills through meaningful peer-to-peer learning.
+          </p>
+<!-- CTAs -->
+<div class="flex flex-wrap items-center gap-space-sm mt-space-lg w-full sm:w-auto">
+<a class="inline-flex items-center justify-center gap-space-xs font-label-md text-label-md bg-primary-container text-on-primary hover:bg-primary transition-all duration-200 px-space-lg py-3.5 rounded-xl font-semibold shadow-md hover:shadow-lg group" data-path="explore-consultants" href="#">
+<span>Find a Consultant</span>
+<span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span>
+</a>
+<a class="inline-flex items-center justify-center gap-space-xs font-label-md text-label-md bg-secondary-container text-on-secondary-container hover:bg-surface-container-highest transition-all duration-200 px-space-lg py-3.5 rounded-xl font-semibold" data-path="become-a-consultant" href="#">
+<span class="material-symbols-outlined text-[18px]">school</span>
+<span>Become a Consultant</span>
+</a>
+</div>
+<!-- Trust Badges Row -->
+<div class="mt-space-xl pt-space-md w-full bg-surface-container-low/70 rounded-2xl p-space-md flex flex-wrap items-center justify-between gap-y-3">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-md text-label-md text-on-surface">240+ Verified Student Consultants</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">task_alt</span>
+<span class="font-label-md text-label-md text-on-surface">1,200+ Solved Doubts</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">currency_rupee_circle</span>
+<span class="font-label-md text-label-md text-on-surface">Zero Cost, Pure Knowledge Sharing</span>
+</div>
+</div>
+</div>
+<!-- Right Hero Visual Showcase -->
+<div class="lg:col-span-5 relative mt-space-lg lg:mt-0">
+<div class="relative w-full rounded-2xl bg-surface-container-lowest p-space-lg shadow-xl">
+<!-- Quick Match Search Preview Floating Pill -->
+<div class="mb-space-md bg-surface-container rounded-xl p-space-sm flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-xs text-on-surface-variant pl-1">
+<span class="material-symbols-outlined text-[20px] text-primary">search</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Java Multithreading &amp; Collections...</span>
+</div>
+<span class="font-label-sm text-label-sm bg-primary text-on-primary px-space-sm py-1 rounded-lg">Instant Match</span>
+</div>
+<!-- Consultant Interactive Card Replica -->
+<div class="rounded-xl bg-surface-container-low p-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="relative w-14 h-14 rounded-xl overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Close-up professional portrait of Priya Sharma, a young female Indian engineering student with glasses, smiling warmly in a bright academic university library setting with notebooks in the background, soft natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnw1TB1jPvXm4i2TL0h2Ud22TbMRT35_Wvvy9bvEBIe0XPFCQlYPERvfuiGvAKRcdjkIZLqce3j6_RRT6zHct1J24HO5KrhJ6eZLNnHVj1KIW5LGX7sbqadbQzzZluhI0WAQMq4uHl1050XhRW8oLLipBcVVA3BNG2-pP6EVH3Uc3xUTrWwUCSpBdCbhJe35HyC7HqV9y3wBT70x39dISQcNfwFGln5H-v9c_i7QE"/>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Priya Sharma</h2>
+<span class="material-symbols-outlined text-primary text-[18px]" title="Faculty Verified">verified</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">6th Sem Computer Engineering</p>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-lowest px-2 py-1 rounded-lg shadow-xs">
+<span class="material-symbols-outlined text-tertiary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">4.9</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(42)</span>
+</div>
+</div>
+<!-- Bio & Skill Badges -->
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-sm line-clamp-2">
+                Scored 98/100 in Advanced Java Programming. Specializing in OOP design patterns, JDBC connection pools, and lab viva preparation.
+              </p>
+<div class="flex flex-wrap gap-1.5 mt-space-sm">
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-semibold">Java 17</span>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-semibold">Spring Boot</span>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant">MSBTE Lab Practical</span>
+</div>
+<!-- Live Slots Preview -->
+<div class="mt-space-md pt-space-sm flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Today's Open Consultation Slots</span>
+<span class="font-label-sm text-label-sm text-primary flex items-center gap-1 font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span> Live Now
+                  </span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-1.5 px-2 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm text-center shadow-xs" type="button">
+                    4:30 PM (Pod B)
+                  </button>
+<button class="py-1.5 px-2 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm text-center hover:bg-secondary-container transition-colors" type="button">
+                    6:00 PM (GMeet)
+                  </button>
+<button class="py-1.5 px-2 rounded-lg bg-surface-container text-on-surface-variant/70 font-label-sm text-label-sm text-center line-through cursor-not-allowed" type="button">
+                    7:15 PM
+                  </button>
+</div>
+</div>
+<div class="mt-space-md flex items-center gap-space-sm">
+<button class="w-full py-2.5 bg-primary text-on-primary rounded-xl font-label-md text-label-md font-semibold shadow-sm hover:bg-primary-container transition-colors text-center" type="button">
+                  Request 1-on-1 Consultation
+                </button>
+</div>
+</div>
+<!-- Faculty Verified Trust Stamp -->
+<div class="mt-space-sm p-space-sm rounded-xl bg-surface-container flex items-center gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+<span class="font-body-sm text-body-sm">Verified by Prof. S. Mehta • Head of Department (IT)</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Platform Highlights (4 Grid Cards) -->
+<section class="w-full px-gutter max-w-7xl mx-auto py-space-xl">
+<div class="flex flex-col items-center text-center mb-space-lg">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest font-bold">Engineered for Technical Curriculums</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mt-1 font-bold">Why Peer Consultation Wins Every Semester</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-space-xs">
+        No generic YouTube tutorials. Direct, syllabus-aligned assistance from students who recently submitted the exact same practical assignments and cleared the viva.
+      </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Highlight Card 1 -->
+<div class="rounded-2xl bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+<div>
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed mb-space-md">
+<span class="material-symbols-outlined text-[26px]">manage_search</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Find Student Experts</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs leading-relaxed">
+            Search seniors who aced your exact syllabus and lab practicals with verified O-grades and dean's list track records.
+          </p>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center text-primary font-label-md text-label-md font-semibold">
+<span>Search syllabus topics</span>
+<span class="material-symbols-outlined text-[16px] ml-1">arrow_forward</span>
+</div>
+</div>
+<!-- Highlight Card 2 -->
+<div class="rounded-2xl bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+<div>
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container mb-space-md">
+<span class="material-symbols-outlined text-[26px]">video_call</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Request Personal Guidance</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs leading-relaxed">
+            Book 45-minute focused 1-on-1 sessions on Google Meet or in quiet campus library collaboration pods without awkward DMs.
+          </p>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center text-primary font-label-md text-label-md font-semibold">
+<span>Reserve study pods</span>
+<span class="material-symbols-outlined text-[16px] ml-1">arrow_forward</span>
+</div>
+</div>
+<!-- Highlight Card 3 -->
+<div class="rounded-2xl bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+<div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-primary mb-space-md">
+<span class="material-symbols-outlined text-[26px]">notifications_active</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Track Your Consultations</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs leading-relaxed">
+            Stay updated with live status notifications from pending review to confirmed slot, resource sync, and follow-up notes.
+          </p>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center text-primary font-label-md text-label-md font-semibold">
+<span>Automated timelines</span>
+<span class="material-symbols-outlined text-[16px] ml-1">arrow_forward</span>
+</div>
+</div>
+<!-- Highlight Card 4 -->
+<div class="rounded-2xl bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+<div>
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed mb-space-md">
+<span class="material-symbols-outlined text-[26px]">psychology</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Build Viva Confidence</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs leading-relaxed">
+            Deep-dive into viva questions, practical code debugging, and architecture diagrams under zero performance pressure.
+          </p>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center text-primary font-label-md text-label-md font-semibold">
+<span>Mock oral reviews</span>
+<span class="material-symbols-outlined text-[16px] ml-1">arrow_forward</span>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works (4 Progressive Timeline Steps) -->
+<section class="w-full bg-surface-container-low/60 py-space-xl">
+<div class="w-full px-gutter max-w-7xl mx-auto">
+<div class="flex flex-col items-center text-center mb-space-xl">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-bold">Step-by-Step Experience</span>
+<h2 class="font-headline-lg text-headline-lg text-primary font-bold mt-1">How SKILLNEST Works</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mt-space-xs">
+          Built into your regular academic workflow. Get connected with high-performing peers in less than 3 minutes.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter relative">
+<!-- Step 1 -->
+<div class="flex flex-col bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm hover:shadow-md transition-shadow relative">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-display-lg text-display-lg text-secondary/30 font-bold">01</span>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mb-space-xs">Create Your Profile</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Sign up with your college email and set your department, semester, and active lab subjects for instant verification.
+          </p>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm hover:shadow-md transition-shadow relative">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-display-lg text-display-lg text-secondary/30 font-bold">02</span>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mb-space-xs">Explore Consultants</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Filter by programming languages, syllabus topics, semester ratings, and weekly time slot availability.
+          </p>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm hover:shadow-md transition-shadow relative">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-display-lg text-display-lg text-secondary/30 font-bold">03</span>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mb-space-xs">Request Consultation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Specify your exact doubts, code problems, or exam prep goals so your consultant can prepare ahead of time.
+          </p>
+</div>
+<!-- Step 4 -->
+<div class="flex flex-col bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm hover:shadow-md transition-shadow relative">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-display-lg text-display-lg text-secondary/30 font-bold">04</span>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mb-space-xs">Learn and Grow</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Connect with your peer tutor, clarify core doubts, master debugging logic, and exchange verified peer endorsements.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Popular Skill Categories (Interactive Grid) -->
+<section class="w-full px-gutter max-w-7xl mx-auto py-space-xl">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between mb-space-lg gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-bold">Subject Catalog</span>
+<h2 class="font-headline-lg text-headline-lg text-primary font-bold mt-1">Explore High-Demand Categories</h2>
+</div>
+<a class="font-label-md text-label-md text-primary hover:text-primary-container font-semibold flex items-center gap-1" data-path="skill-categories" href="#">
+<span>View all 24 categories</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Cat 1 -->
+<a class="group rounded-2xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all" data-path="skill-categories" href="#">
+<div>
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">terminal</span>
+</div>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-bold">48 Consultants</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-space-sm">Programming</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Java, Python, C++, Data Structures, OOP Principles</p>
+</div>
+<div class="mt-space-md flex items-center text-primary font-label-sm text-label-sm font-semibold group-hover:translate-x-1 transition-transform">
+<span>Explore tutors</span>
+<span class="material-symbols-outlined text-[14px] ml-0.5">arrow_forward</span>
+</div>
+</a>
+<!-- Cat 2 -->
+<a class="group rounded-2xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all" data-path="skill-categories" href="#">
+<div>
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">code_blocks</span>
+</div>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-bold">36 Consultants</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-space-sm">Web Development</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">MERN Stack, Tailwind CSS, Vanilla JS, REST APIs</p>
+</div>
+<div class="mt-space-md flex items-center text-primary font-label-sm text-label-sm font-semibold group-hover:translate-x-1 transition-transform">
+<span>Explore tutors</span>
+<span class="material-symbols-outlined text-[14px] ml-0.5">arrow_forward</span>
+</div>
+</a>
+<!-- Cat 3 -->
+<a class="group rounded-2xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all" data-path="skill-categories" href="#">
+<div>
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">database</span>
+</div>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-bold">29 Consultants</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-space-sm">Database Management</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">PostgreSQL, Complex SQL, Normalization, Triggers</p>
+</div>
+<div class="mt-space-md flex items-center text-primary font-label-sm text-label-sm font-semibold group-hover:translate-x-1 transition-transform">
+<span>Explore tutors</span>
+<span class="material-symbols-outlined text-[14px] ml-0.5">arrow_forward</span>
+</div>
+</a>
+<!-- Cat 4 -->
+<a class="group rounded-2xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all" data-path="skill-categories" href="#">
+<div>
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">lan</span>
+</div>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-bold">22 Consultants</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-space-sm">Computer Networking</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Subnetting, Cisco Packet Tracer, TCP/IP, OSI Layers</p>
+</div>
+<div class="mt-space-md flex items-center text-primary font-label-sm text-label-sm font-semibold group-hover:translate-x-1 transition-transform">
+<span>Explore tutors</span>
+<span class="material-symbols-outlined text-[14px] ml-0.5">arrow_forward</span>
+</div>
+</a>
+<!-- Cat 5 -->
+<a class="group rounded-2xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all" data-path="skill-categories" href="#">
+<div>
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">account_tree</span>
+</div>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-bold">18 Consultants</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-space-sm">Software Engineering &amp; UML</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Class Diagrams, Agile Scrum, Git Flow, Architecture</p>
+</div>
+<div class="mt-space-md flex items-center text-primary font-label-sm text-label-sm font-semibold group-hover:translate-x-1 transition-transform">
+<span>Explore tutors</span>
+<span class="material-symbols-outlined text-[14px] ml-0.5">arrow_forward</span>
+</div>
+</a>
+<!-- Cat 6 -->
+<a class="group rounded-2xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all" data-path="skill-categories" href="#">
+<div>
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">cloud_sync</span>
+</div>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-bold">15 Consultants</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-space-sm">Cloud &amp; DevOps</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Docker Containers, Linux CLI, Bash, AWS Fundamentals</p>
+</div>
+<div class="mt-space-md flex items-center text-primary font-label-sm text-label-sm font-semibold group-hover:translate-x-1 transition-transform">
+<span>Explore tutors</span>
+<span class="material-symbols-outlined text-[14px] ml-0.5">arrow_forward</span>
+</div>
+</a>
+<!-- Cat 7 -->
+<a class="group rounded-2xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all" data-path="skill-categories" href="#">
+<div>
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">quiz</span>
+</div>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-bold">41 Consultants</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-space-sm">Practical &amp; Viva Prep</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Mock oral tests, Lab exam patterns, External examiner prep</p>
+</div>
+<div class="mt-space-md flex items-center text-primary font-label-sm text-label-sm font-semibold group-hover:translate-x-1 transition-transform">
+<span>Explore tutors</span>
+<span class="material-symbols-outlined text-[14px] ml-0.5">arrow_forward</span>
+</div>
+</a>
+<!-- Cat 8 -->
+<a class="group rounded-2xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all" data-path="skill-categories" href="#">
+<div>
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]">badge</span>
+</div>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-bold">20 Consultants</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-space-sm">Campus Placements</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Technical interview prep, Resume critique, Coding rounds</p>
+</div>
+<div class="mt-space-md flex items-center text-primary font-label-sm text-label-sm font-semibold group-hover:translate-x-1 transition-transform">
+<span>Explore tutors</span>
+<span class="material-symbols-outlined text-[14px] ml-0.5">arrow_forward</span>
+</div>
+</a>
+</div>
+</section>
+<!-- Featured Student Consultants (3 High-Fidelity Cards) -->
+<section class="w-full bg-surface-container-low/40 py-space-xl">
+<div class="w-full px-gutter max-w-7xl mx-auto">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between mb-space-lg gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-bold">Top Ranked Seniors</span>
+<h2 class="font-headline-lg text-headline-lg text-primary font-bold mt-1">Featured Student Consultants</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+            Top academic performers verified by faculty with consistently high peer feedback ratings.
+          </p>
+</div>
+<a class="font-label-md text-label-md text-primary font-semibold flex items-center gap-1 hover:underline" data-path="explore-consultants" href="#">
+<span>Browse all consultants</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Consultant Card 1 -->
+<div class="rounded-2xl bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm hover:shadow-lg transition-all duration-300">
+<div>
+<!-- Card Header -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-14 h-14 rounded-xl overflow-hidden relative shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Portrait of Priya Sharma, a smiling Indian college student wearing glasses and a formal teal collared shirt in front of an engineering university building with soft ambient daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8rzUvBZSANecLFV5YoJVbSn_Fhb34clMzinXGVCl5MwSl6FmOPOzt-9Ath6sGDD8WNP8RkSylKnDTRaU6uSrRizxm4YNAtslIhxkqfpZNBljx3Kj-5DSPrtAjmYm6f_67tyz7NwlDQsPlXtO9XGWAb8m35BHsOPk3eaXokx8610QQOWwsmFQS7bAZCm_NWEX-rnPB0MC7hUfbaZ_ufVQQRA454gvyalI5NUOQROg"/>
+</div>
+<div>
+<div class="flex items-center gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Priya Sharma</h3>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium">6th Sem Comp Eng</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-tertiary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">4.9</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px]">(42)</span>
+</div>
+</div>
+<!-- Department and verification pill -->
+<div class="flex items-center gap-2 mt-space-sm">
+<span class="font-label-sm text-label-sm px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold">Java Specialist</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">school</span> MSBTE Syllabus Aligned
+              </span>
+</div>
+<!-- Bio -->
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-md line-clamp-3 leading-relaxed">
+              Assisting juniors with Object Oriented Programming, Spring Boot microservices setup, thread synchronization, and final year viva mock sessions.
+            </p>
+<!-- Tags -->
+<div class="flex flex-wrap gap-1.5 mt-space-md">
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant">Core Java</span>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant">Spring Boot</span>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant">Collections API</span>
+</div>
+</div>
+<!-- Footer & Actions -->
+<div class="mt-space-lg pt-space-md">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Next Availability:</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold bg-surface-container-high px-2 py-0.5 rounded-full">Today at 4:30 PM</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2.5 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md font-semibold hover:bg-surface-container-high transition-colors text-center" type="button">
+                View Profile
+              </button>
+<button class="py-2.5 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-primary-container transition-colors text-center" type="button">
+                Request Slot
+              </button>
+</div>
+</div>
+</div>
+<!-- Consultant Card 2 -->
+<div class="rounded-2xl bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm hover:shadow-lg transition-all duration-300">
+<div>
+<!-- Card Header -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-14 h-14 rounded-xl overflow-hidden relative shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Portrait of Harsh Patel, a young Indian male engineering student wearing a navy crewneck shirt in a computer science lab with dual monitor workstations in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqHsMDv6MhAHmsi6haNyeXwm6trVoRt7mR2oUSUBK715_JPXLFwiAqcpVZCrff59eksGKdp4mhSswOCnM5AX0K98hd52rdeeSWt75-9QdeehA24g-qr2sdHW3bMhlaqitkitQIjvBtHFcOc83j7KJItSalIV8ixi6IOscOIt5obdNO9UQ4VHV8FYJYFbFigPpm4JFfy0CbJnSrAGcllPuedPelQKKZLBsMFM2ZTjs"/>
+</div>
+<div>
+<div class="flex items-center gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Harsh Patel</h3>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium">5th Sem Information Tech</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-tertiary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">4.8</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px]">(15)</span>
+</div>
+</div>
+<!-- Department and verification pill -->
+<div class="flex items-center gap-2 mt-space-sm">
+<span class="font-label-sm text-label-sm px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold">Full-Stack Web</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">school</span> Dean's Merit List
+              </span>
+</div>
+<!-- Bio -->
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-md line-clamp-3 leading-relaxed">
+              Practical guidance on modern web architectures, React state management, Node/Express routing, and Tailwind layout responsiveness.
+            </p>
+<!-- Tags -->
+<div class="flex flex-wrap gap-1.5 mt-space-md">
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant">React.js</span>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant">Tailwind CSS</span>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant">Express APIs</span>
+</div>
+</div>
+<!-- Footer & Actions -->
+<div class="mt-space-lg pt-space-md">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Next Availability:</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold bg-surface-container-high px-2 py-0.5 rounded-full">Tomorrow at 5:00 PM</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2.5 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md font-semibold hover:bg-surface-container-high transition-colors text-center" type="button">
+                View Profile
+              </button>
+<button class="py-2.5 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-primary-container transition-colors text-center" type="button">
+                Request Slot
+              </button>
+</div>
+</div>
+</div>
+<!-- Consultant Card 3 -->
+<div class="rounded-2xl bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm hover:shadow-lg transition-all duration-300">
+<div>
+<!-- Card Header -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-14 h-14 rounded-xl overflow-hidden relative shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Portrait of Neha Kulkarni, an Indian female student researcher wearing an olive casual blazer in a bright, modern university collaborative innovation lounge." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0UpdvxlfOQy0NdPHRPEDEYU7IsU4Gi6YK4ZBmqMxa_as_tK-08Uiii_vPnkEEINjAUaE9tIdlsGbOQJenPwVDXE7DKGDCgmZ_jwi4q21KmywPH2ZpLyfANqAyhLr2mcPr58g9G9FvCQBdz9JF_gOFApb8VQ4sp_5sRofXknbFiQcNNyK34as-QIoL97yITGiR9qvAs-6bXYOCzR7m7NoJsttS2c-EVrgbjR_d-S8"/>
+</div>
+<div>
+<div class="flex items-center gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Neha Kulkarni</h3>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium">6th Sem AI &amp; Data Science</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-tertiary-container text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">5.0</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px]">(11)</span>
+</div>
+</div>
+<!-- Department and verification pill -->
+<div class="flex items-center gap-2 mt-space-sm">
+<span class="font-label-sm text-label-sm px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold">Python &amp; ML</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">school</span> Hackathon Winner
+              </span>
+</div>
+<!-- Bio -->
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-md line-clamp-3 leading-relaxed">
+              Assisting with NumPy, Pandas data pipelines, model hyperparameter tuning, and MSBTE data science lab journal completion guidelines.
+            </p>
+<!-- Tags -->
+<div class="flex flex-wrap gap-1.5 mt-space-md">
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant">Python 3</span>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant">Pandas &amp; EDA</span>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant">Scikit-Learn</span>
+</div>
+</div>
+<!-- Footer & Actions -->
+<div class="mt-space-lg pt-space-md">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Next Availability:</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold bg-surface-container-high px-2 py-0.5 rounded-full">Thursday at 6:30 PM</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2.5 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md font-semibold hover:bg-surface-container-high transition-colors text-center" type="button">
+                View Profile
+              </button>
+<button class="py-2.5 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-primary-container transition-colors text-center" type="button">
+                Request Slot
+              </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Academic Integrity & Campus Mesh Banner -->
+<section class="w-full px-gutter max-w-7xl mx-auto py-space-xl">
+<div class="w-full rounded-2xl bg-surface-container-high p-space-lg lg:p-space-xl flex flex-col md:flex-row items-center gap-space-lg shadow-sm">
+<div class="w-16 h-16 rounded-2xl bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[36px]">gavel</span>
+</div>
+<div class="flex flex-col text-left">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary font-bold uppercase tracking-wider">Campus Mesh Policy</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Honor Code Compliance</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">
+          Strict Academic Integrity &amp; Pure Mentorship Guarantee
+        </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 max-w-3xl leading-relaxed">
+          SKILLNEST is built for conceptual learning, practical debugging, and architectural guidance. Homework dumping or assignment completion for hire is strictly prohibited under the University Honor Code. All consultations maintain transparent student-logged session summaries.
+        </p>
+</div>
+<div class="shrink-0 mt-space-xs md:mt-0">
+<a class="inline-flex items-center gap-1 font-label-md text-label-md px-space-md py-2.5 rounded-xl bg-surface-container-lowest text-primary hover:bg-surface transition-colors font-semibold shadow-xs" data-path="academic-integrity" href="#">
+<span>Read Honor Code</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Final Call to Action -->
+<section class="w-full px-gutter max-w-7xl mx-auto pb-space-xl">
+<div class="relative w-full rounded-3xl bg-primary text-on-primary p-space-lg lg:p-space-xl overflow-hidden shadow-xl">
+<!-- Background Ambient Geometric SVG -->
+<div class="absolute right-0 top-0 bottom-0 w-1/2 opacity-10 pointer-events-none flex items-center justify-end pr-8">
+<svg class="w-full h-full" fill="none" viewbox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+<circle cx="200" cy="200" r="180" stroke="currentColor" stroke-dasharray="12 12" stroke-width="2"></circle>
+<circle cx="200" cy="200" r="120" stroke="currentColor" stroke-width="2"></circle>
+<circle cx="200" cy="200" r="60" stroke="currentColor" stroke-dasharray="6 6" stroke-width="2"></circle>
+<path d="M200 20 L200 380 M20 200 L380 200" stroke="currentColor" stroke-width="1.5"></path>
+</svg>
+</div>
+<div class="relative z-10 max-w-2xl flex flex-col items-start">
+<span class="font-label-sm text-label-sm px-3.5 py-1 rounded-full bg-on-primary-container text-on-primary-fixed-variant font-bold uppercase tracking-wider mb-space-sm">
+          Campus Network Live
+        </span>
+<h2 class="font-display-lg text-display-lg font-bold tracking-tight text-on-primary leading-tight">
+          Your Next Learning Opportunity Starts Here.
+        </h2>
+<p class="font-body-lg text-body-lg text-on-primary/90 mt-space-sm leading-relaxed">
+          Join hundreds of diploma and engineering peers today. Get the breakthrough you need on that stubborn lab practical or share your mastery to enrich your campus network.
+        </p>
+<div class="flex flex-wrap items-center gap-space-sm mt-space-lg w-full sm:w-auto">
+<a class="inline-flex items-center justify-center gap-space-xs font-label-md text-label-md bg-surface-container-lowest text-primary hover:bg-surface-container transition-all duration-200 px-space-lg py-3.5 rounded-xl font-bold shadow-md" data-path="join-skillnest" href="#">
+<span>Join SKILLNEST</span>
+<span class="material-symbols-outlined text-[18px]">how_to_reg</span>
+</a>
+<a class="inline-flex items-center justify-center gap-space-xs font-label-md text-label-md bg-primary-container text-on-primary hover:bg-surface-tint transition-all duration-200 px-space-lg py-3.5 rounded-xl font-semibold shadow-xs" data-path="skill-categories" href="#">
+<span class="material-symbols-outlined text-[18px]">library_books</span>
+<span>Browse Subject Directory</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-low text-on-surface-variant pt-space-xl pb-space-lg"><div class="w-full px-gutter max-w-7xl mx-auto"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter pb-space-xl"><div class="lg:col-span-4 flex flex-col gap-space-sm"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary"><span class="material-symbols-outlined text-[18px]">hub</span></div><span class="font-headline-sm text-headline-sm text-primary font-bold">SKILLNEST</span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-sm mt-space-xs leading-relaxed">The peer-to-peer academic consultation and mentorship network for diploma and engineering students.</p><div class="flex items-center gap-space-xs mt-space-xs"><span class="font-label-sm text-label-sm text-secondary bg-surface-container-high px-space-sm py-1 rounded-full">University Verified</span><span class="font-label-sm text-label-sm text-secondary bg-surface-container-high px-space-sm py-1 rounded-full">Peer Learning</span></div></div><div class="lg:col-span-3 flex flex-col gap-space-xs"><span class="font-label-md text-label-md text-on-surface font-semibold mb-space-xs">Platform</span><a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" data-path="explore-consultants" href="#">Explore Consultants</a><a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" data-path="how-it-works" href="#">How It Works</a><a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" data-path="become-a-consultant" href="#">Become a Consultant</a><a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" data-path="academic-integrity" href="#">Academic Integrity</a><a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" data-path="campus-guidelines" href="#">Campus Guidelines</a></div><div class="lg:col-span-3 flex flex-col gap-space-xs"><span class="font-label-md text-label-md text-on-surface font-semibold mb-space-xs">Key Categories</span><a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" data-path="skill-categories" href="#">Programming (Java, C++)</a><a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" data-path="skill-categories" href="#">Web Development</a><a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" data-path="skill-categories" href="#">DBMS &amp; SQL Architecture</a><a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" data-path="skill-categories" href="#">Computer Networks</a><a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" data-path="skill-categories" href="#">AI &amp; Data Science</a></div><div class="lg:col-span-2 flex flex-col gap-space-xs"><span class="font-label-md text-label-md text-on-surface font-semibold mb-space-xs">Trust &amp; Support</span><a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" data-path="honor-code" href="#">Honor Code</a><a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" data-path="privacy-policy" href="#">Privacy Policy</a><a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" data-path="terms-of-service" href="#">Terms of Service</a><a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" data-path="campus-support" href="#">Campus Coordinator Support</a></div></div><div class="pt-space-md mt-space-md bg-surface-container-high/40 rounded-xl px-space-md py-space-sm flex flex-col sm:flex-row items-center justify-between gap-space-xs"><span class="font-body-sm text-body-sm text-on-surface-variant">© 2025 SKILLNEST. Designed for university and diploma peer learning.</span><div class="flex items-center gap-space-md"><span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary">verified</span> Campus Network Ready</span></div></div></div></footer></body></html>

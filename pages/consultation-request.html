@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hire Freelancer — SKILLNEST Student Skill &amp; Service Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../css/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body class="bg-background font-body-md text-body-md text-on-surface antialiased">
+  <header class="fixed top-0 left-0 right-0 h-16 z-50 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] px-4 sm:px-space-lg flex items-center justify-between gap-2">
+    <div class="flex items-center gap-3">
+      <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-on-surface hover:bg-surface-container" aria-label="Open menu">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+      <a href="../index.html" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">hub</span></div>
+        <span class="font-headline-sm text-headline-sm font-bold text-primary tracking-tight">SKILLNEST</span>
+      </a>
+    </div>
+    <div class="flex items-center gap-2 sm:gap-space-md">
+      <button id="header-notifications-btn" aria-label="Notifications" class="relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container" type="button">
+        <span class="material-symbols-outlined">notifications</span>
+        <span id="header-notif-badge" class="hidden absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-error text-on-error text-[10px] flex items-center justify-center font-bold">0</span>
+      </button>
+      <div class="relative">
+        <button id="header-user-menu-btn" type="button" class="flex items-center gap-2 py-1 pr-2 rounded-lg hover:bg-surface-container-low">
+          <div id="header-user-avatar" class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-xs">SS</div>
+          <span id="header-user-name" class="hidden xl:inline font-label-md text-on-surface">Client</span>
+          <span class="material-symbols-outlined text-outline">expand_more</span>
+        </button>
+        <div id="header-user-dropdown" class="hidden absolute right-0 mt-2 w-52 bg-surface-container-lowest rounded-xl shadow-xl border border-surface-variant py-1.5 z-50">
+          <a href="profile-settings.html" class="flex items-center gap-2 px-4 py-2 text-body-sm hover:bg-surface-container-low"><span class="material-symbols-outlined text-[18px] text-primary">person</span>Profile &amp; Settings</a>
+          <a href="#" data-action="logout" class="flex items-center gap-2 px-4 py-2 text-body-sm text-error hover:bg-error-container/40"><span class="material-symbols-outlined text-[18px]">logout</span>Log Out</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <aside class="sn-sidebar fixed left-0 top-16 bottom-0 w-64 z-40 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] flex flex-col justify-between overflow-y-auto">
+    <div class="p-space-md flex flex-col gap-space-xs">
+      <div class="px-space-md py-space-xs text-outline font-label-sm uppercase tracking-wider">Client Navigation</div>
+      <nav class="flex flex-col gap-1">
+        <a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container" href="student-dashboard.html"><span class="material-symbols-outlined">grid_view</span><span class="font-label-md">Client Dashboard</span></a>
+        <a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container" href="explore-consultants.html"><span class="material-symbols-outlined">person_search</span><span class="font-label-md">Find Freelancers</span></a>
+        <a aria-current="page" class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg bg-primary-container text-on-primary-container font-semibold" href="my-requests.html"><span class="material-symbols-outlined">mark_email_unread</span><span class="font-label-md">My Project Requests</span></a>
+        <a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container" href="consultation-history.html"><span class="material-symbols-outlined">history</span><span class="font-label-md">Project History</span></a>
+        <div class="my-space-xs"><hr class="border-surface-variant" /></div>
+        <a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container" href="consultant-dashboard.html"><span class="material-symbols-outlined">work</span><span class="font-label-md">Freelancer Dashboard</span></a>
+        <a id="nav-admin-console" class="hidden flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container" href="admin-dashboard.html"><span class="material-symbols-outlined">admin_panel_settings</span><span class="font-label-md">Admin Console</span></a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="sn-dashboard-shell pl-64 flex flex-col min-h-screen">
+    <main class="flex-1 w-full bg-background px-4 sm:px-space-xl py-space-lg mt-16">
+      <div class="flex flex-col w-full">
+        <!-- Breadcrumb & Title -->
+        <div class="flex flex-col gap-2 mb-space-lg">
+          <div class="flex items-center gap-2 font-label-sm text-on-surface-variant">
+            <a class="hover:text-primary transition-colors flex items-center gap-1" href="explore-consultants.html">
+              <span class="material-symbols-outlined text-sm leading-none">arrow_back</span>Find Freelancers
+            </a>
+            <span class="text-outline-variant">/</span>
+            <span class="text-primary font-semibold">Hire Freelancer</span>
+          </div>
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h1 id="req-page-heading" class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">
+                Hire a Student Freelancer
+              </h1>
+              <p id="req-page-sub" class="font-body-md text-on-surface-variant max-w-2xl mt-1">
+                Select a freelancer, share your project scope and deliverables, and pick a kickoff date &amp; slot.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 self-start md:self-auto px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm font-semibold">
+              <span class="material-symbols-outlined text-sm leading-none text-primary">verified</span>SKILLNEST Verified Project Brief
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+          <!-- LEFT COLUMN: Form -->
+          <div class="lg:col-span-7 flex flex-col gap-space-md">
+            <!-- Selected Freelancer Mini Strip -->
+            <div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-between gap-space-md flex-wrap">
+              <div class="flex items-center gap-3">
+                <div id="mini-consultant-avatar" class="w-14 h-14 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold">SS</div>
+                <div class="flex flex-col">
+                  <span id="mini-consultant-name" class="font-headline-sm font-bold text-on-surface">Select a Freelancer</span>
+                  <span id="mini-consultant-meta" class="font-body-sm text-on-surface-variant">Choose from available GPM freelancers below</span>
+                </div>
+              </div>
+              <span id="mini-consultant-avail" class="px-3 py-1 rounded-full bg-surface-container-low text-primary font-label-sm font-semibold">—</span>
+            </div>
+
+            <form class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-lg" id="consultationForm">
+              <!-- Freelancer Selector -->
+              <div class="flex flex-col gap-1.5">
+                <label class="font-label-md font-semibold text-on-surface" for="consultant-select">
+                  Select Student Freelancer <span class="text-error">*</span>
+                </label>
+                <div class="relative">
+                  <select id="consultant-select" required class="w-full px-4 py-3 pr-10 rounded-lg bg-surface-container-low text-on-surface font-body-md outline-none focus:bg-surface-container-lowest appearance-none cursor-pointer"></select>
+                  <span class="material-symbols-outlined absolute right-3 top-3.5 pointer-events-none text-outline">expand_more</span>
+                </div>
+              </div>
+
+              <!-- Title -->
+              <div class="flex flex-col gap-1.5">
+                <label class="font-label-md font-semibold text-on-surface flex items-center justify-between" for="consultation-title">
+                  <span>Project / Service Title <span class="text-error">*</span></span>
+                  <span class="font-body-sm text-outline font-normal">Max 80 chars</span>
+                </label>
+                <input id="consultation-title" maxlength="80" required type="text" placeholder="e.g., Responsive Portfolio Website or Java REST API Integration" class="w-full px-4 py-3 rounded-lg bg-surface-container-low text-on-surface font-body-md outline-none focus:bg-surface-container-lowest transition-all" />
+              </div>
+
+              <!-- Service / Skill -->
+              <div class="flex flex-col gap-1.5">
+                <label class="font-label-md font-semibold text-on-surface" for="topic-select">
+                  Service Category / Skill <span class="text-error">*</span>
+                </label>
+                <div class="relative">
+                  <select id="topic-select" required class="w-full px-4 py-3 pr-10 rounded-lg bg-surface-container-low text-on-surface font-body-md outline-none focus:bg-surface-container-lowest appearance-none cursor-pointer"></select>
+                  <span class="material-symbols-outlined absolute right-3 top-3.5 pointer-events-none text-outline">expand_more</span>
+                </div>
+              </div>
+
+              <!-- Detailed Brief -->
+              <div class="flex flex-col gap-1.5">
+                <label class="font-label-md font-semibold text-on-surface" for="doubt-details">
+                  Project Scope, Deliverables &amp; Requirements <span class="text-error">*</span>
+                </label>
+                <textarea id="doubt-details" required rows="4" placeholder="Describe your goals, expected deliverables, tech stack, and budget/timeline expectations..." class="w-full p-4 rounded-lg bg-surface-container-low text-on-surface font-body-md outline-none focus:bg-surface-container-lowest transition-all resize-y"></textarea>
+              </div>
+
+              <!-- Collaboration Mode -->
+              <div class="flex flex-col gap-2">
+                <label class="font-label-md font-semibold text-on-surface">
+                  Preferred Collaboration Mode <span class="text-error">*</span>
+                </label>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-space-sm">
+                  <label id="modeOnlineLabel" class="relative flex items-start gap-3 p-3.5 rounded-xl cursor-pointer bg-secondary-container transition-all">
+                    <input checked class="mt-1 accent-primary" name="consult_mode" type="radio" value="online" />
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-primary text-lg">videocam</span>
+                        <span class="font-label-md font-bold text-on-surface">Remote / Online Sync</span>
+                      </div>
+                      <span class="font-body-sm text-on-surface-variant mt-0.5">Meeting or collaboration link shared on acceptance</span>
+                    </div>
+                  </label>
+                  <label id="modeInPersonLabel" class="relative flex items-start gap-3 p-3.5 rounded-xl cursor-pointer bg-surface-container-low hover:bg-surface-container transition-all">
+                    <input class="mt-1 accent-primary" name="consult_mode" type="radio" value="in-person" />
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-outline text-lg">local_library</span>
+                        <span class="font-label-md font-bold text-on-surface">On-Campus Meeting</span>
+                      </div>
+                      <span class="font-body-sm text-on-surface-variant mt-0.5">GPM Campus Workspace / Study Hub</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Date & Slot Picker -->
+              <div class="flex flex-col gap-space-sm p-4 rounded-xl bg-surface-container-low">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">calendar_month</span>
+                    <span class="font-label-md font-bold text-on-surface">Preferred Kickoff Date &amp; Slot</span>
+                  </div>
+                  <input id="preferred-date-input" type="date" required class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm font-semibold border border-outline-variant/40" />
+                </div>
+                <div id="quick-date-ribbon" class="flex items-center gap-2 overflow-x-auto py-1"></div>
+                <div class="flex flex-col gap-1.5 mt-2">
+                  <span class="font-label-sm text-on-surface-variant font-medium">Select Kickoff Discussion Window:</span>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="slotChipsGroup"></div>
+                </div>
+              </div>
+
+              <!-- Optional Attachment -->
+              <div class="flex flex-col gap-2">
+                <label class="font-label-md font-semibold text-on-surface flex items-center justify-between">
+                  <span>Optional Project Brief, Wireframe, or Assets</span>
+                  <span class="font-label-sm text-outline font-normal">Max 15MB</span>
+                </label>
+                <input id="attachmentInput" type="file" class="hidden" />
+                <div id="attachmentDropZone" class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors flex flex-col items-center justify-center text-center cursor-pointer border border-dashed border-outline-variant">
+                  <span class="material-symbols-outlined text-3xl text-secondary mb-1">upload_file</span>
+                  <p class="font-label-md font-semibold text-on-surface">Click to upload brief, mockup, PDF, or screenshot</p>
+                  <p class="font-body-sm text-on-surface-variant mt-0.5">Stored securely for your project</p>
+                </div>
+                <div id="filePreview" class="hidden flex items-center justify-between p-2.5 rounded-lg bg-secondary-container text-on-secondary-container">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="material-symbols-outlined text-primary text-base">data_object</span>
+                    <span id="filePreviewName" class="font-label-md font-semibold truncate"></span>
+                    <span id="filePreviewSize" class="font-label-sm opacity-80"></span>
+                  </div>
+                  <button id="removeAttachmentBtn" class="hover:opacity-75 p-0.5 rounded" type="button" aria-label="Remove attachment">
+                    <span class="material-symbols-outlined text-sm leading-none">close</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Marketplace Pledge -->
+              <div class="p-space-md rounded-xl bg-surface-container-low flex items-start gap-3">
+                <input checked class="mt-1 h-4 w-4 rounded accent-primary cursor-pointer" id="academic-integrity" required type="checkbox" />
+                <label class="font-body-sm text-on-surface cursor-pointer select-none" for="academic-integrity">
+                  <strong class="font-semibold text-primary">SKILLNEST Service Agreement:</strong> I agree to provide clear project requirements and uphold respectful, ethical collaboration on the Student Skill &amp; Service Management.
+                </label>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-2">
+                <a class="w-full sm:w-auto px-5 py-3 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md font-semibold text-center" href="explore-consultants.html">Cancel and Return</a>
+                <button id="submit-request-btn" class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md font-bold shadow-md transition-all flex items-center justify-center gap-2" type="submit">
+                  <span>Send Project Request</span>
+                  <span class="material-symbols-outlined text-base">send</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- RIGHT COLUMN: Helper Stepper -->
+          <div class="lg:col-span-5 flex flex-col gap-space-md">
+            <div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary">flowsheet</span>
+                  <h2 class="font-headline-sm font-bold text-on-surface">What happens next?</h2>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm">4 Steps</span>
+              </div>
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start gap-3">
+                  <div class="w-7 h-7 rounded-full bg-primary-container text-on-primary font-label-sm font-bold flex items-center justify-center shrink-0">1</div>
+                  <div><p class="font-label-md font-bold text-on-surface">Send Brief</p><p class="font-body-sm text-on-surface-variant">Your project request is saved and triggers an instant notification to the freelancer.</p></div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <div class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant font-label-sm font-bold flex items-center justify-center shrink-0">2</div>
+                  <div><p class="font-label-md font-semibold text-on-surface">Freelancer Review</p><p class="font-body-sm text-on-surface-variant">The freelancer accepts your project, proposes an alternate schedule, or responds with notes.</p></div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <div class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant font-label-sm font-bold flex items-center justify-center shrink-0">3</div>
+                  <div><p class="font-label-md font-semibold text-on-surface">Collaborate &amp; Build</p><p class="font-body-sm text-on-surface-variant">Kick off remotely or on campus to deliver milestones smoothly.</p></div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <div class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant font-label-sm font-bold flex items-center justify-center shrink-0">4</div>
+                  <div><p class="font-label-md font-semibold text-on-surface">Complete &amp; Review</p><p class="font-body-sm text-on-surface-variant">Once completed, publish a verified client review on the freelancer profile.</p></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-space-lg rounded-xl bg-surface-container-low flex flex-col gap-space-sm">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary">policy</span>
+                <h3 class="font-label-md font-bold text-on-surface uppercase tracking-wide">Marketplace Protections</h3>
+              </div>
+              <ul class="flex flex-col gap-2.5 font-body-sm text-on-surface-variant">
+                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-base shrink-0 mt-0.5">check_circle</span><span><strong>Verified GPM Talent:</strong> Collaborate directly with trusted student freelancers.</span></li>
+                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-base shrink-0 mt-0.5">schedule</span><span><strong>Flexible Cancellation:</strong> Cancel pending project requests anytime before kickoff.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Success Confirmation Modal -->
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-inverse-surface/40 backdrop-blur-sm hidden" id="submissionSuccessModal">
+    <div class="w-full max-w-lg bg-surface-container-lowest rounded-2xl shadow-2xl p-space-xl flex flex-col items-center text-center sn-fade-in">
+      <div class="w-16 h-16 rounded-full bg-secondary-container text-primary flex items-center justify-center mb-space-md">
+        <span class="material-symbols-outlined text-3xl font-bold">check_circle</span>
+      </div>
+      <h2 class="font-headline-md font-bold text-on-surface">Project Request Sent!</h2>
+      <p class="font-body-md text-on-surface-variant mt-2 mb-space-lg">
+        Your project brief has been delivered to <strong id="modalConsultantName">the freelancer</strong>.
+      </p>
+      <div class="w-full p-space-md rounded-xl bg-surface-container-low flex flex-col gap-2 text-left mb-space-lg font-label-sm">
+        <div class="flex justify-between"><span class="text-on-surface-variant">Kickoff Slot:</span><span class="font-bold text-on-surface" id="modalSelectedSlot">—</span></div>
+        <div class="flex justify-between"><span class="text-on-surface-variant">Collaboration Mode:</span><span class="font-bold text-primary" id="modalSelectedMode">—</span></div>
+        <div class="flex justify-between"><span class="text-on-surface-variant">Attached Brief:</span><span class="text-on-surface truncate" id="modalSelectedFile">—</span></div>
+      </div>
+      <div class="w-full flex flex-col sm:flex-row gap-space-sm">
+        <a class="flex-1 py-3 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md font-bold text-center" href="my-requests.html">View in 'My Requests'</a>
+        <a class="flex-1 py-3 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md font-semibold text-center" href="student-dashboard.html">Client Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/requests.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.SkillnestRequests.initRequestFormPage();
+    });
+  </script>
+</body>
+</html>

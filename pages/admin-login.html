@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — SKILLNEST Administration Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/css/tailwind-config.js"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body class="bg-slate-950 font-body-md text-slate-100 antialiased min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+  <!-- Subtle ambient grid / dark slate glow -->
+  <div class="fixed inset-0 pointer-events-none z-0">
+    <div class="absolute -top-36 -left-36 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 w-[28rem] h-[28rem] bg-indigo-500/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Minimal Admin Header -->
+  <header class="relative z-10 w-full py-5 px-gutter border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a class="flex items-center gap-3 group" href="/index.html">
+        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-sm group-hover:bg-blue-500 transition-colors">
+          <span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+        </div>
+        <div>
+          <span class="font-headline-sm text-headline-sm text-white tracking-tight font-bold block leading-none">SKILLNEST</span>
+          <span class="text-[11px] font-medium text-slate-400 tracking-wide">Administration Portal</span>
+        </div>
+      </a>
+      <a class="text-sm font-medium text-slate-300 hover:text-white transition-colors flex items-center gap-1.5" href="/index.html">
+        <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+        <span>Back to Marketplace</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Centered Admin Auth Card -->
+  <main class="relative z-10 w-full flex-1 flex items-center justify-center px-gutter-mobile sm:px-gutter py-space-xl">
+    <div class="w-full max-w-md bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-slate-900 text-white px-7 py-6 border-b border-slate-800">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold uppercase tracking-wider mb-3">
+          <span class="material-symbols-outlined text-[14px]">shield_lock</span>
+          <span>Restricted Access</span>
+        </div>
+        <h1 class="font-headline-md text-2xl font-bold tracking-tight">SKILLNEST Admin Login</h1>
+        <p class="text-sm text-slate-300 mt-1">
+          Sign in with your verified administrator account to manage users, services, boosts, moderation, and platform governance.
+        </p>
+      </div>
+
+      <div class="p-7">
+        <div id="adminLoginAlert" class="hidden mb-4"></div>
+
+        <!-- Step 1: Admin Credentials -->
+        <div id="admin-login-step">
+          <form id="adminLoginForm" class="flex flex-col gap-4" novalidate>
+            <div class="flex flex-col gap-1.5">
+              <label class="text-sm font-semibold text-slate-700" for="adminEmail">Administrator Email</label>
+              <div class="relative flex items-center">
+                <span class="absolute left-3.5 material-symbols-outlined text-[20px] text-slate-400 pointer-events-none">alternate_email</span>
+                <input
+                  id="adminEmail"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder="admin@skillnest.campus"
+                  class="w-full bg-slate-50 border border-slate-200 focus:border-blue-600 focus:bg-white text-slate-900 text-sm pl-11 pr-4 py-3 rounded-xl outline-none transition-all"
+                />
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <label class="text-sm font-semibold text-slate-700" for="adminPassword">Password</label>
+                <a id="adminForgotLink" href="#" class="text-xs font-semibold text-blue-600 hover:underline">Forgot password?</a>
+              </div>
+              <div class="relative flex items-center">
+                <span class="absolute left-3.5 material-symbols-outlined text-[20px] text-slate-400 pointer-events-none">lock</span>
+                <input
+                  id="adminPassword"
+                  type="password"
+                  required
+                  autocomplete="current-password"
+                  placeholder="Enter administrator password"
+                  class="w-full bg-slate-50 border border-slate-200 focus:border-blue-600 focus:bg-white text-slate-900 text-sm pl-11 pr-11 py-3 rounded-xl outline-none transition-all"
+                />
+                <button type="button" data-toggle-password="adminPassword" class="absolute right-3.5 text-slate-400 hover:text-slate-700" aria-label="Show password">
+                  <span class="material-symbols-outlined text-[18px]">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <button
+              id="adminLoginSubmitBtn"
+              type="submit"
+              class="mt-1 w-full py-3.5 px-6 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-sm font-semibold tracking-wide flex items-center justify-center gap-2 shadow-md transition-all"
+            >
+              <span>Sign In to Admin Console</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Step 2: Admin Password Recovery -->
+        <div id="admin-forgot-step" class="hidden sn-fade-in">
+          <div class="mb-4">
+            <h2 class="text-lg font-bold text-slate-900">Administrator Password Reset</h2>
+            <p class="text-xs text-slate-500 mt-1">
+              Enter your registered administrator email address to receive a secure password recovery link.
+            </p>
+          </div>
+          <form id="adminForgotForm" class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label class="text-sm font-semibold text-slate-700" for="adminForgotEmail">Administrator Email</label>
+              <input
+                id="adminForgotEmail"
+                type="email"
+                required
+                placeholder="admin@skillnest.campus"
+                class="w-full bg-slate-50 border border-slate-200 focus:border-blue-600 focus:bg-white text-slate-900 text-sm px-4 py-3 rounded-xl outline-none"
+              />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors">
+              Send Recovery Link
+            </button>
+          </form>
+          <div class="mt-4 text-center">
+            <button id="adminBackToLoginBtn" type="button" class="text-xs font-semibold text-blue-600 hover:underline">
+              ← Back to Admin Sign In
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-start gap-2.5 text-xs text-slate-500">
+          <span class="material-symbols-outlined text-blue-600 text-[18px] shrink-0 mt-0.5">verified_user</span>
+          <span>Role verification is enforced server-side via PostgreSQL row-level security. Regular users should use the <a href="/pages/login.html" class="text-blue-600 font-semibold hover:underline">standard user login</a>.</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="relative z-10 w-full py-4 text-center text-slate-500 text-xs">
+    © 2025 SKILLNEST • Student Skill &amp; Service Management • Administrator Console
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/config.js"></script>
+  <script src="/js/supabase.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.SkillnestAuth.initAdminLoginPage();
+    });
+  </script>
+</body>
+</html>

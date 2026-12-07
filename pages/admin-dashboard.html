@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Management Console — SKILLNEST Student Skill &amp; Service Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/css/tailwind-config.js"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body class="bg-slate-50 font-body-md text-slate-900 antialiased">
+  <!-- Dark Navy SaaS Admin Sidebar -->
+  <aside class="sn-sidebar fixed left-0 top-0 h-full w-72 bg-slate-900 text-slate-100 z-50 flex flex-col border-r border-slate-800 shadow-xl">
+    <div class="h-16 px-5 flex items-center justify-between border-b border-slate-800 shrink-0">
+      <a href="/index.html" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-sm group-hover:bg-blue-500 transition-colors">
+          <span class="material-symbols-outlined text-[20px]">hub</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline-sm font-bold tracking-tight text-white leading-none">SKILLNEST</span>
+          <span class="text-[10px] font-medium text-slate-400 mt-0.5">Admin Control Center</span>
+        </div>
+      </a>
+      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">Admin</span>
+    </div>
+
+    <nav id="admin-sidebar-nav" class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+      <div class="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Platform</div>
+      <a data-admin-section="overview" href="#" class="admin-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white shadow-sm transition-colors">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">space_dashboard</span><span>Overview</span></span>
+      </a>
+      <a data-admin-section="analytics" href="#" class="admin-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">monitoring</span><span>Analytics</span></span>
+      </a>
+
+      <div class="px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Directory &amp; Talent</div>
+      <a data-admin-section="users" href="#" class="admin-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">group</span><span>Users</span></span>
+        <span id="badge-users-count" class="text-[11px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full">0</span>
+      </a>
+      <a data-admin-section="freelancers" href="#" class="admin-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">work</span><span>Freelancers</span></span>
+        <span id="badge-pending-approvals" class="hidden text-[10px] bg-amber-500 text-slate-950 font-bold px-2 py-0.5 rounded-full">0</span>
+      </a>
+      <a data-admin-section="clients" href="#" class="admin-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">person_search</span><span>Clients</span></span>
+      </a>
+      <a data-admin-section="boosts" href="#" class="admin-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">bolt</span><span>Featured &amp; Boosted</span></span>
+        <span id="badge-boosts-count" class="text-[11px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full">0</span>
+      </a>
+
+      <div class="px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Marketplace Operations</div>
+      <a data-admin-section="services" href="#" class="admin-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">design_services</span><span>Services</span></span>
+      </a>
+      <a data-admin-section="projects" href="#" class="admin-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">assignment</span><span>Projects</span></span>
+        <span id="badge-flagged-projects" class="hidden text-[10px] bg-rose-500 text-white font-bold px-2 py-0.5 rounded-full">0</span>
+      </a>
+      <a data-admin-section="categories" href="#" class="admin-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">category</span><span>Categories</span></span>
+      </a>
+      <a data-admin-section="reviews" href="#" class="admin-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">reviews</span><span>Reviews</span></span>
+      </a>
+      <a data-admin-section="moderation" href="#" class="admin-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">gavel</span><span>Reports &amp; Audit Logs</span></span>
+      </a>
+      <a data-admin-section="notifications" href="#" class="admin-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">campaign</span><span>Notifications</span></span>
+      </a>
+
+      <div class="px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">System</div>
+      <a data-admin-section="settings" href="#" class="admin-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">tune</span><span>Settings</span></span>
+      </a>
+      <a data-admin-section="profile" href="#" class="admin-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">manage_accounts</span><span>Admin Profile</span></span>
+      </a>
+    </nav>
+
+    <div class="p-3 border-t border-slate-800 space-y-1 shrink-0">
+      <a href="/index.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+        <span>View Live Marketplace</span>
+      </a>
+      <button type="button" data-action="logout" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-rose-300 hover:bg-rose-500/10 hover:text-rose-200 transition-colors">
+        <span class="material-symbols-outlined text-[16px]">logout</span>
+        <span>Sign Out Admin</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="sn-main lg:pl-72 min-h-screen flex flex-col">
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-40 h-16 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Open menu">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="min-w-0">
+          <h2 id="admin-page-title" class="font-headline-sm text-lg font-bold text-slate-900 truncate">Overview</h2>
+          <p id="admin-page-subtitle" class="text-xs text-slate-500 truncate hidden sm:block">Real-time SKILLNEST marketplace metrics, growth trends &amp; quick controls</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="hidden md:flex items-center relative w-64">
+          <span class="material-symbols-outlined text-[18px] text-slate-400 absolute left-3">search</span>
+          <input id="admin-global-search" type="text" placeholder="Search users, services, projects..." class="w-full bg-slate-100 focus:bg-white border border-transparent focus:border-blue-500 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 outline-none transition-all" />
+        </div>
+        <button id="admin-refresh-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors">
+          <span class="material-symbols-outlined text-[16px]">refresh</span>
+          <span class="hidden sm:inline">Refresh</span>
+        </button>
+        <div class="relative">
+          <button id="header-user-menu-btn" type="button" class="flex items-center gap-2 p-1 rounded-xl hover:bg-slate-100 transition-colors">
+            <div id="header-user-avatar" class="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs">AD</div>
+            <div class="hidden sm:flex flex-col text-left">
+              <span id="header-user-name" class="text-xs font-bold text-slate-900 leading-tight">Administrator</span>
+              <span id="header-user-meta" class="text-[10px] text-slate-500 leading-tight">SKILLNEST Admin</span>
+            </div>
+            <span class="material-symbols-outlined text-[16px] text-slate-400">expand_more</span>
+          </button>
+          <div id="header-user-dropdown" class="hidden absolute right-0 mt-2 w-52 bg-white border border-slate-200 rounded-xl shadow-lg py-1.5 z-50">
+            <button type="button" data-jump-section="profile" class="w-full text-left px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+              <span class="material-symbols-outlined text-[16px]">manage_accounts</span>Admin Profile &amp; Security
+            </button>
+            <button type="button" data-jump-section="boosts" class="w-full text-left px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+              <span class="material-symbols-outlined text-[16px] text-amber-500">bolt</span>Boosted Freelancers
+            </button>
+            <div class="my-1 border-t border-slate-100"></div>
+            <button type="button" data-action="logout" class="w-full text-left px-4 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-2">
+              <span class="material-symbols-outlined text-[16px]">logout</span>Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dynamic Admin Content Root -->
+    <main id="admin-main-content" class="flex-1 p-4 sm:p-8 max-w-[1440px] w-full mx-auto space-y-6">
+      <!-- Initial Skeleton -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="sn-skeleton h-28 rounded-2xl"></div>
+        <div class="sn-skeleton h-28 rounded-2xl"></div>
+        <div class="sn-skeleton h-28 rounded-2xl"></div>
+        <div class="sn-skeleton h-28 rounded-2xl"></div>
+      </div>
+      <div class="sn-skeleton h-80 rounded-2xl"></div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 px-4 sm:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>© 2025 SKILLNEST • Student Skill &amp; Service Management</span>
+      <span id="footer-db-status" class="inline-flex items-center gap-1.5 font-medium text-slate-600">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>Live Database Connected</span>
+      </span>
+    </footer>
+  </div>
+
+  <!-- Reusable Admin Modal Container -->
+  <div id="admin-modal-root" class="hidden fixed inset-0 z-[100] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div id="admin-modal-card" class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden my-8"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/config.js"></script>
+  <script src="/js/supabase.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.SkillnestAdmin.initAdminPage();
+    });
+  </script>
+</body>
+</html>

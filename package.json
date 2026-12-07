@@ -1,0 +1,27 @@
+{
+  "name": "skillnest-sssm",
+  "version": "1.0.0",
+  "description": "SKILLNEST (Student Skill & Service Management) — Student freelancing marketplace built with HTML5, Tailwind CSS, Vanilla JavaScript, and Supabase.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TanmayGhadi/SKILLNESTSSSM.git"
+  },
+  "keywords": [
+    "skillnest",
+    "sssm",
+    "student-marketplace",
+    "freelancing",
+    "supabase",
+    "tailwindcss",
+    "vanilla-javascript"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

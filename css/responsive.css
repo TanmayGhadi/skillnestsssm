@@ -1,0 +1,185 @@
+/* SKILLNEST — Mobile-First Responsive Architecture
+ * Breakpoints covered:
+ * - Small phones: 320px - 374px
+ * - Standard phones: 375px - 430px
+ * - Large phones: 431px - 600px
+ * - Tablets: 601px - 1024px
+ * - Laptops: 1025px - 1440px
+ * - Large desktops: 1441px+
+ */
+
+/* Bounded table wrapper so tables never push page width beyond viewport */
+.sn-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Reusable Mobile Bottom Navigation Bar (< 1024px) */
+.sn-mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(203, 213, 225, 0.85);
+  box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
+  padding: 0.25rem 0.25rem calc(0.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+.sn-mobile-bottom-nav.sn-bottom-nav-dark {
+  background: rgba(15, 23, 42, 0.97);
+  border-top-color: rgba(51, 65, 85, 0.9);
+}
+
+.sn-mobile-bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 46px;
+  padding: 0.25rem 0.125rem;
+  border-radius: 0.625rem;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+  color: #475569;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sn-bottom-nav-dark .sn-mobile-bottom-nav-item {
+  color: #cbd5e1;
+}
+
+.sn-mobile-bottom-nav-item.is-active {
+  color: #26745b;
+  background-color: rgba(38, 116, 91, 0.1);
+}
+
+.sn-bottom-nav-dark .sn-mobile-bottom-nav-item.is-active {
+  color: #ffffff;
+  background-color: #2563eb;
+}
+
+@media (min-width: 1024px) {
+  .sn-mobile-bottom-nav {
+    display: none !important;
+  }
+}
+
+/* Tablet & Mobile Shell Adaptation (320px - 1023px) */
+@media (max-width: 1023px) {
+  .sn-dashboard-shell,
+  .sn-main {
+    padding-left: 0 !important;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  body.sn-has-bottom-nav {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .sn-sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    max-width: 85vw;
+  }
+
+  .sn-sidebar.sn-sidebar-open {
+    transform: translateX(0);
+    z-index: 48 !important;
+  }
+
+  .sn-admin-header {
+    left: 0 !important;
+  }
+
+  /* Touch-friendly minimum target size (~44px) on touch viewports */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.sn-compact),
+  select:not(.sn-compact),
+  textarea:not(.sn-compact),
+  form button[type="submit"],
+  .sn-touch-target {
+    min-height: 44px;
+  }
+}
+
+/* Phones (320px - 600px) */
+@media (max-width: 600px) {
+  .sn-mobile-pad {
+    padding-left: 0.875rem !important;
+    padding-right: 0.875rem !important;
+  }
+
+  /* Prevent fixed-width utilities or nowrap pills from breaking small screens */
+  header .max-w-7xl {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  /* Responsive modal cards fit small screens without edge clipping */
+  #admin-modal-card,
+  .sn-modal-card {
+    max-width: calc(100vw - 1.5rem) !important;
+    max-height: 88dvh;
+    overflow-y: auto;
+  }
+
+  /* Ensure select dropdowns & search inputs fill mobile width cleanly */
+  .min-w-\[200px\],
+  .min-w-\[220px\] {
+    min-width: 0 !important;
+    width: 100%;
+  }
+}
+
+/* Extra-Small Phones (320px - 374px) */
+@media (max-width: 374px) {
+  body {
+    font-size: 14px;
+  }
+
+  .px-space-lg,
+  .p-space-lg,
+  .p-space-xl {
+    padding-left: 0.875rem !important;
+    padding-right: 0.875rem !important;
+  }
+
+  .sn-mobile-bottom-nav-item {
+    font-size: 9px;
+  }
+}
+
+/* Landscape Mobile Height Safeguard */
+@media (max-height: 500px) and (max-width: 920px) {
+  .sn-mobile-bottom-nav-item {
+    min-height: 40px;
+    padding: 0.15rem;
+  }
+}
+
+/* Mobile Navigation Backdrop */
+.sn-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(3px);
+  z-index: 35;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.sn-sidebar-backdrop.sn-backdrop-open {
+  opacity: 1;
+  pointer-events: auto;
+}
