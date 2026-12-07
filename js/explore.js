@@ -313,7 +313,7 @@
                   </div>
                   <div class="flex flex-col min-w-0">
                     <div class="flex items-center gap-1.5">
-                      <a href="consultant-profile.html?id=${encodeURIComponent(c.id)}" class="font-headline-sm text-headline-sm text-on-surface font-bold group-hover:text-primary transition-colors truncate">${ui().escapeHtml(p.full_name)}</a>
+                      <a href="/pages/consultant-profile.html?id=${encodeURIComponent(c.id)}" class="font-headline-sm text-headline-sm text-on-surface font-bold group-hover:text-primary transition-colors truncate">${ui().escapeHtml(p.full_name)}</a>
                       ${verifiedIcon}
                     </div>
                     <span class="font-body-sm text-body-sm text-on-surface-variant leading-tight">
@@ -352,10 +352,10 @@
                 <span class="font-label-sm text-label-sm text-primary font-semibold shrink-0">${c.completedSessions} project${c.completedSessions === 1 ? "" : "s"}</span>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <a href="consultant-profile.html?id=${encodeURIComponent(c.id)}" class="w-full py-2 px-3 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors text-center">
+                <a href="/pages/consultant-profile.html?id=${encodeURIComponent(c.id)}" class="w-full py-2 px-3 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors text-center">
                   Freelancer Profile
                 </a>
-                <a href="consultation-request.html?consultant=${encodeURIComponent(c.id)}" class="w-full py-2 px-3 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-label-md text-label-md transition-colors text-center font-semibold flex items-center justify-center gap-1">
+                <a href="/pages/consultation-request.html?consultant=${encodeURIComponent(c.id)}" class="w-full py-2 px-3 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-label-md text-label-md transition-colors text-center font-semibold flex items-center justify-center gap-1">
                   <span class="material-symbols-outlined text-sm leading-none">work</span>
                   Hire Freelancer
                 </a>

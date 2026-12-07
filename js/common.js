@@ -50,7 +50,12 @@
   // Forward auth callbacks if Supabase falls back to Site URL (e.g. index.html)
   function redirectAuthCallbackIfNeeded() {
     const path = window.location.pathname.replace(/\\/g, "/");
-    if (path.endsWith("/verify-email.html") || path.endsWith("/reset-password.html")) {
+    if (
+      path.endsWith("/verify-email.html") ||
+      path.endsWith("/verify-email") ||
+      path.endsWith("/reset-password.html") ||
+      path.endsWith("/reset-password")
+    ) {
       return false;
     }
     const search = window.location.search || "";
@@ -165,31 +170,35 @@
 
         const mode = el.getAttribute("data-require-auth") || "route";
         const explicitHref = el.getAttribute("href") || el.dataset.authTarget || "";
-        const { session, profile } = await resolveAuthSessionState(true);
+        let fallbackDest = explicitHref;
+        if (mode === "dashboard") fallbackDest = pageUrl("student-dashboard.html");
+        else if (mode === "freelancer-register" || mode === "post-service") fallbackDest = pageUrl("consultant-dashboard.html");
+        else if (mode === "create-project") fallbackDest = pageUrl("explore-consultants.html");
 
-        if (!session?.user) {
-          let fallbackDest = explicitHref;
-          if (mode === "dashboard") fallbackDest = pageUrl("student-dashboard.html");
-          else if (mode === "freelancer-register") fallbackDest = pageUrl("consultant-dashboard.html");
-          else if (mode === "post-service") fallbackDest = pageUrl("consultant-dashboard.html");
-          else if (mode === "create-project") fallbackDest = pageUrl("explore-consultants.html");
+        try {
+          const { session, profile } = await resolveAuthSessionState(false);
+
+          if (!session?.user) {
+            window.location.href = buildLoginRedirectUrl(fallbackDest);
+            return;
+          }
+
+          if (profile && (profile.is_suspended || profile.deleted_at)) {
+            showToast("Your account is deactivated or suspended. Contact support.", "error");
+            await signOutUser();
+            return;
+          }
+
+          if (mode === "dashboard") {
+            window.location.href = getRoleDashboardUrl(profile);
+            return;
+          }
+
+          const safeDest = safeRedirectUrl(explicitHref) || explicitHref || getRoleDashboardUrl(profile);
+          window.location.href = safeDest;
+        } catch {
           window.location.href = buildLoginRedirectUrl(fallbackDest);
-          return;
         }
-
-        if (profile && (profile.is_suspended || profile.deleted_at)) {
-          showToast("Your account is deactivated or suspended. Contact support.", "error");
-          await signOutUser();
-          return;
-        }
-
-        if (mode === "dashboard") {
-          window.location.href = getRoleDashboardUrl(profile);
-          return;
-        }
-
-        const safeDest = safeRedirectUrl(explicitHref) || explicitHref || getRoleDashboardUrl(profile);
-        window.location.href = safeDest;
       });
     });
   }
@@ -621,7 +630,7 @@
     if (document.getElementById("sn-mobile-bottom-nav")) return;
 
     const cleanPath = window.location.pathname.replace(/\\/g, "/");
-    const isConsultantView = cleanPath.endsWith("/consultant-dashboard.html");
+    const isConsultantView = cleanPath.endsWith("/consultant-dashboard.html") || cleanPath.endsWith("/freelancer-dashboard");
     const isAdminView = isAdminConsole || cleanPath.endsWith("/admin-dashboard.html") || cleanPath === "/admin" || cleanPath === "/admin/";
 
     let items = [];
@@ -643,11 +652,11 @@
       ];
     } else {
       items = [
-        { href: pageUrl("student-dashboard.html"), icon: "dashboard", label: "Home", active: cleanPath.endsWith("/student-dashboard.html") },
-        { href: pageUrl("explore-consultants.html"), icon: "search", label: "Explore", active: cleanPath.endsWith("/explore-consultants.html") },
-        { href: pageUrl("my-requests.html"), icon: "mark_email_unread", label: "Requests", active: cleanPath.endsWith("/my-requests.html") },
-        { href: pageUrl("notifications.html"), icon: "notifications", label: "Alerts", active: cleanPath.endsWith("/notifications.html") },
-        { href: pageUrl("profile-settings.html"), icon: "settings", label: "Settings", active: cleanPath.endsWith("/profile-settings.html") }
+        { href: pageUrl("student-dashboard.html"), icon: "dashboard", label: "Home", active: cleanPath.endsWith("/student-dashboard.html") || cleanPath.endsWith("/dashboard") || cleanPath.endsWith("/client-dashboard") },
+        { href: pageUrl("explore-consultants.html"), icon: "search", label: "Explore", active: cleanPath.endsWith("/explore-consultants.html") || cleanPath.endsWith("/explore") || cleanPath.endsWith("/find-freelancers") },
+        { href: pageUrl("my-requests.html"), icon: "mark_email_unread", label: "Requests", active: cleanPath.endsWith("/my-requests.html") || cleanPath.endsWith("/my-requests") || cleanPath.endsWith("/my-projects") },
+        { href: pageUrl("notifications.html"), icon: "notifications", label: "Alerts", active: cleanPath.endsWith("/notifications.html") || cleanPath.endsWith("/notifications") },
+        { href: pageUrl("profile-settings.html"), icon: "settings", label: "Settings", active: cleanPath.endsWith("/profile-settings.html") || cleanPath.endsWith("/settings") || cleanPath.endsWith("/profile") }
       ];
     }
 

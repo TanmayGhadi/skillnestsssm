@@ -154,7 +154,7 @@
       .map(([cat, skillNames]) => {
         const icon = iconMap[cat] || "category";
         return `
-          <a data-require-auth="route" class="group rounded-2xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all" href="pages/explore-consultants.html?category=${encodeURIComponent(cat)}">
+          <a data-require-auth="route" class="group rounded-2xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all" href="/pages/explore-consultants.html?category=${encodeURIComponent(cat)}">
             <div>
               <div class="flex items-center justify-between">
                 <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
@@ -234,10 +234,10 @@
                 <span class="font-label-sm text-label-sm text-primary font-semibold bg-surface-container-high px-2 py-0.5 rounded-full">${ui().escapeHtml(c.availability_text || "Flexible")}</span>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <a data-require-auth="route" href="pages/consultant-profile.html?id=${encodeURIComponent(c.id)}" class="py-2.5 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md font-semibold hover:bg-surface-container-high transition-colors text-center">
+                <a data-require-auth="route" href="/pages/consultant-profile.html?id=${encodeURIComponent(c.id)}" class="py-2.5 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md font-semibold hover:bg-surface-container-high transition-colors text-center">
                   Freelancer Profile
                 </a>
-                <a data-require-auth="route" href="pages/consultation-request.html?consultant=${encodeURIComponent(c.id)}" class="py-2.5 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-primary-container transition-colors text-center">
+                <a data-require-auth="route" href="/pages/consultation-request.html?consultant=${encodeURIComponent(c.id)}" class="py-2.5 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-primary-container transition-colors text-center">
                   Hire Freelancer
                 </a>
               </div>
@@ -260,8 +260,8 @@
         <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Ready for Student Freelancers</h3>
         <p class="font-body-md text-body-md text-on-surface-variant max-w-lg">${ui().escapeHtml(message)}</p>
         <div class="flex flex-wrap gap-2 mt-2">
-          <a data-require-auth="freelancer-register" href="pages/consultant-dashboard.html" class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md font-semibold hover:bg-primary transition-colors">Become a Freelancer</a>
-          <a data-require-auth="route" href="pages/explore-consultants.html" class="px-5 py-2.5 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md font-semibold hover:bg-surface-container-high transition-colors">Find Freelancers</a>
+          <a data-require-auth="freelancer-register" href="/pages/consultant-dashboard.html" class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md font-semibold hover:bg-primary transition-colors">Become a Freelancer</a>
+          <a data-require-auth="route" href="/pages/explore-consultants.html" class="px-5 py-2.5 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md font-semibold hover:bg-surface-container-high transition-colors">Find Freelancers</a>
         </div>
       </div>
     `;

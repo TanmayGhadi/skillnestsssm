@@ -119,7 +119,8 @@
 
   async function openNotification(id, linkUrl) {
     await markRead(id);
-    window.location.href = linkUrl;
+    const resolved = ui().safeRedirectUrl(linkUrl) || ui().pageUrl("student-dashboard.html");
+    window.location.href = resolved;
   }
 
   async function markAllRead() {

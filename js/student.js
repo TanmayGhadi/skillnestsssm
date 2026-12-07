@@ -52,7 +52,7 @@
       tbody.innerHTML = `
         <tr>
           <td colspan="6" class="py-10 text-center text-on-surface-variant">
-            No project requests yet. <a href="explore-consultants.html" class="text-primary font-semibold hover:underline">Find freelancers</a> to start your first project.
+            No project requests yet. <a href="/pages/explore-consultants.html" class="text-primary font-semibold hover:underline">Find freelancers</a> to start your first project.
           </td>
         </tr>
       `;
@@ -148,7 +148,7 @@
             <div class="flex flex-col items-center gap-2">
               <span class="material-symbols-outlined text-3xl text-outline">inbox</span>
               <span>No project requests in this view yet.</span>
-              <a href="explore-consultants.html" class="mt-1 px-4 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-sm font-semibold">Find a Freelancer</a>
+              <a href="/pages/explore-consultants.html" class="mt-1 px-4 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-sm font-semibold">Find a Freelancer</a>
             </div>
           </td>
         </tr>
@@ -189,7 +189,7 @@
           <div class="flex items-center gap-3">
             ${ui().avatarHtml(cProfile, cProfile.avatar_url, "w-10 h-10", "rounded-full")}
             <div class="flex flex-col">
-              <a href="consultant-profile.html?id=${encodeURIComponent(cp.id || "")}" class="font-label-md text-label-md text-on-surface font-bold hover:text-primary">${ui().escapeHtml(cProfile.full_name || "Freelancer")}</a>
+              <a href="/pages/consultant-profile.html?id=${encodeURIComponent(cp.id || "")}" class="font-label-md text-label-md text-on-surface font-bold hover:text-primary">${ui().escapeHtml(cProfile.full_name || "Freelancer")}</a>
               <span class="font-body-sm text-body-sm text-on-surface-variant">${ui().escapeHtml(cProfile.department || "")}${cProfile.semester ? `, ${ui().escapeHtml(cProfile.semester)}` : ""}</span>
             </div>
           </div>
@@ -297,10 +297,10 @@
               </div>
             </div>
             <div class="mt-space-lg pt-space-md flex items-center gap-space-sm">
-              <a href="consultant-profile.html?id=${encodeURIComponent(c.id)}" class="flex-1 py-2 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md font-semibold transition-colors text-center">
+              <a href="/pages/consultant-profile.html?id=${encodeURIComponent(c.id)}" class="flex-1 py-2 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md font-semibold transition-colors text-center">
                 Freelancer Profile
               </a>
-              <a href="consultation-request.html?consultant=${encodeURIComponent(c.id)}" class="flex-1 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md font-semibold transition-colors text-center">
+              <a href="/pages/consultation-request.html?consultant=${encodeURIComponent(c.id)}" class="flex-1 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md font-semibold transition-colors text-center">
                 Hire
               </a>
             </div>
@@ -389,7 +389,7 @@
           <span class="material-symbols-outlined text-4xl text-outline">mark_email_unread</span>
           <h3 class="font-headline-sm font-bold text-on-surface">No Project Requests Found</h3>
           <p class="font-body-sm text-on-surface-variant max-w-md">You have no requests matching this filter. Browse available student freelancers to start a project.</p>
-          <a href="explore-consultants.html" class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-md font-semibold hover:bg-primary transition-colors">Find Freelancers</a>
+          <a href="/pages/explore-consultants.html" class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-md font-semibold hover:bg-primary transition-colors">Find Freelancers</a>
         </div>
       `;
       return;
@@ -413,7 +413,7 @@
                     ${ui().statusBadgeHtml(req.status)}
                   </div>
                   <p class="font-body-sm text-body-sm text-on-surface-variant">
-                    Freelancer: <a href="consultant-profile.html?id=${encodeURIComponent(cp.id || "")}" class="text-primary font-semibold hover:underline">${ui().escapeHtml(cProf.full_name || "Freelancer")}</a>
+                    Freelancer: <a href="/pages/consultant-profile.html?id=${encodeURIComponent(cp.id || "")}" class="text-primary font-semibold hover:underline">${ui().escapeHtml(cProf.full_name || "Freelancer")}</a>
                     • ${ui().escapeHtml(req.topic)}
                   </p>
                 </div>
@@ -503,7 +503,7 @@
           <span class="material-symbols-outlined text-4xl text-outline">history</span>
           <h3 class="font-headline-sm font-bold text-on-surface">No Project History Yet</h3>
           <p class="font-body-sm text-on-surface-variant max-w-md">Once your freelance projects are completed or closed, they will appear here with delivery summaries and reviews.</p>
-          <a href="explore-consultants.html" class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-md font-semibold">Find Freelancers</a>
+          <a href="/pages/explore-consultants.html" class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-md font-semibold">Find Freelancers</a>
         </div>
       `;
       return;

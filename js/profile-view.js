@@ -122,7 +122,7 @@
     }
 
     // Hire freelancer links
-    const reqUrl = `consultation-request.html?consultant=${encodeURIComponent(data.id)}`;
+    const reqUrl = `/pages/consultation-request.html?consultant=${encodeURIComponent(data.id)}`;
     ["btn-trigger-booking", "btn-sidebar-request"].forEach((id) => {
       const btn = document.getElementById(id);
       if (btn) {
@@ -284,7 +284,7 @@
         <span class="material-symbols-outlined text-4xl text-outline">person_off</span>
         <h2 class="font-headline-md font-bold text-on-surface">Freelancer Profile Unavailable</h2>
         <p class="font-body-md text-on-surface-variant">${ui().escapeHtml(msg)}</p>
-        <a href="explore-consultants.html" class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-md font-semibold">Find Freelancers</a>
+        <a href="/pages/explore-consultants.html" class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-md font-semibold">Find Freelancers</a>
       </div>
     `;
   }

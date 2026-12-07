@@ -1,0 +1,44 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "rewrites": [
+    { "source": "/admin/login", "destination": "/pages/admin-login.html" },
+    { "source": "/admin/login/", "destination": "/pages/admin-login.html" },
+    { "source": "/admin", "destination": "/pages/admin-dashboard.html" },
+    { "source": "/admin/", "destination": "/pages/admin-dashboard.html" },
+    { "source": "/login", "destination": "/pages/login.html" },
+    { "source": "/register", "destination": "/pages/register.html" },
+    { "source": "/signup", "destination": "/pages/register.html" },
+    { "source": "/verify-email", "destination": "/pages/verify-email.html" },
+    { "source": "/forgot-password", "destination": "/pages/login.html" },
+    { "source": "/reset-password", "destination": "/pages/reset-password.html" },
+    { "source": "/about", "destination": "/pages/about.html" },
+    { "source": "/how-it-works", "destination": "/pages/how-it-works.html" },
+    { "source": "/explore", "destination": "/pages/explore-consultants.html" },
+    { "source": "/find-freelancers", "destination": "/pages/explore-consultants.html" },
+    { "source": "/services", "destination": "/pages/explore-consultants.html" },
+    { "source": "/freelancer", "destination": "/pages/consultant-profile.html" },
+    { "source": "/hire", "destination": "/pages/consultation-request.html" },
+    { "source": "/create-project", "destination": "/pages/consultation-request.html" },
+    { "source": "/dashboard", "destination": "/pages/student-dashboard.html" },
+    { "source": "/client-dashboard", "destination": "/pages/student-dashboard.html" },
+    { "source": "/freelancer-dashboard", "destination": "/pages/consultant-dashboard.html" },
+    { "source": "/my-requests", "destination": "/pages/my-requests.html" },
+    { "source": "/my-projects", "destination": "/pages/my-requests.html" },
+    { "source": "/history", "destination": "/pages/consultation-history.html" },
+    { "source": "/notifications", "destination": "/pages/notifications.html" },
+    { "source": "/profile", "destination": "/pages/profile-settings.html" },
+    { "source": "/settings", "destination": "/pages/profile-settings.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(css|js)/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=60" }
+      ]
+    }
+  ]
+}

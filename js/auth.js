@@ -226,7 +226,7 @@
     const rawRedirect = ui().safeRedirectUrl(params.get("redirect"));
     if (rawRedirect) {
       ui().storePendingRedirect(rawRedirect);
-      const backSignInLink = document.querySelector('a[href="login.html"]');
+      const backSignInLink = document.querySelector('a[href="login.html"], a[href="/pages/login.html"]');
       if (backSignInLink) {
         backSignInLink.href = `${ui().pageUrl("login.html")}?redirect=${encodeURIComponent(rawRedirect)}`;
       }
@@ -473,7 +473,7 @@
     const pendingRedirect = ui().safeRedirectUrl(params.get("redirect"));
     if (pendingRedirect) {
       ui().storePendingRedirect(pendingRedirect);
-      const registerLink = document.getElementById("loginRegisterLink") || document.querySelector('a[href="register.html"]');
+      const registerLink = document.getElementById("loginRegisterLink") || document.querySelector('a[href="register.html"], a[href="/pages/register.html"]');
       if (registerLink) {
         registerLink.href = `${ui().pageUrl("register.html")}?redirect=${encodeURIComponent(pendingRedirect)}`;
       }

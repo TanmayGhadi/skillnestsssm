@@ -26,7 +26,28 @@ const ROUTE_ALIASES = {
   "/admin/login": "pages/admin-login.html",
   "/admin": "pages/admin-dashboard.html",
   "/login": "pages/login.html",
-  "/register": "pages/register.html"
+  "/register": "pages/register.html",
+  "/signup": "pages/register.html",
+  "/verify-email": "pages/verify-email.html",
+  "/forgot-password": "pages/login.html",
+  "/reset-password": "pages/reset-password.html",
+  "/about": "pages/about.html",
+  "/how-it-works": "pages/how-it-works.html",
+  "/explore": "pages/explore-consultants.html",
+  "/find-freelancers": "pages/explore-consultants.html",
+  "/services": "pages/explore-consultants.html",
+  "/freelancer": "pages/consultant-profile.html",
+  "/hire": "pages/consultation-request.html",
+  "/create-project": "pages/consultation-request.html",
+  "/dashboard": "pages/student-dashboard.html",
+  "/client-dashboard": "pages/student-dashboard.html",
+  "/freelancer-dashboard": "pages/consultant-dashboard.html",
+  "/my-requests": "pages/my-requests.html",
+  "/my-projects": "pages/my-requests.html",
+  "/history": "pages/consultation-history.html",
+  "/notifications": "pages/notifications.html",
+  "/profile": "pages/profile-settings.html",
+  "/settings": "pages/profile-settings.html"
 };
 
 const server = http.createServer((req, res) => {

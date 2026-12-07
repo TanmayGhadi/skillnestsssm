@@ -46,12 +46,12 @@
       if (currentProfile.consultant_profile) {
         consultantCard.innerHTML = `
           <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm font-semibold">Freelancer Profile Active</span>
-          <a href="consultant-dashboard.html" class="text-primary font-label-md font-semibold hover:underline">Open Freelancer Dashboard →</a>
+          <a href="/pages/consultant-dashboard.html" class="text-primary font-label-md font-semibold hover:underline">Open Freelancer Dashboard →</a>
         `;
       } else {
         consultantCard.innerHTML = `
           <span class="text-body-sm text-on-surface-variant">You are currently registered as a Client only.</span>
-          <a href="consultant-dashboard.html" class="px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-sm font-semibold hover:bg-primary">Become a Freelancer</a>
+          <a href="/pages/consultant-dashboard.html" class="px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-sm font-semibold hover:bg-primary">Become a Freelancer</a>
         `;
       }
     }

@@ -178,7 +178,7 @@
     const shareBtn = document.getElementById("c-share-profile-btn");
     if (shareBtn) {
       shareBtn.addEventListener("click", () => {
-        const url = `${window.location.origin}${window.location.pathname.replace("consultant-dashboard.html", "consultant-profile.html")}?id=${consultantProfile.id}`;
+        const url = `${window.location.origin}/pages/consultant-profile.html?id=${consultantProfile.id}`;
         if (navigator.clipboard) navigator.clipboard.writeText(url);
         ui().showToast("Public consultant profile link copied!", "success");
       });

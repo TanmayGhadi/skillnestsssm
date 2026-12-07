@@ -4,20 +4,21 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SKILLNEST — Student Skill &amp; Service Management</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="description" content="SKILLNEST is a student-focused freelancing marketplace where GPM students showcase their skills, offer professional services, connect with clients, and earn." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="css/tailwind-config.js"></script>
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="/css/tailwind-config.js"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
 </head>
 <body class="bg-surface font-body-md text-on-surface antialiased">
   <header class="fixed top-0 left-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
     <div class="h-20 w-full px-gutter-mobile sm:px-gutter max-w-7xl mx-auto flex items-center justify-between gap-2">
-      <a class="flex items-center gap-space-sm group" href="index.html">
+      <a class="flex items-center gap-space-sm group" href="/index.html">
         <div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shadow-sm transition-transform group-hover:scale-105">
           <span class="material-symbols-outlined text-[22px]">hub</span>
         </div>
@@ -28,17 +29,17 @@
       </a>
 
       <nav class="hidden lg:flex items-center gap-space-md">
-        <a aria-current="page" class="transition-colors text-primary font-label-md bg-secondary-container rounded-lg px-3 py-1.5" href="index.html">Home</a>
-        <a data-require-auth="route" class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-colors" href="pages/explore-consultants.html">Find Freelancers</a>
-        <a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-colors" href="pages/how-it-works.html">How It Works</a>
+        <a aria-current="page" class="transition-colors text-primary font-label-md bg-secondary-container rounded-lg px-3 py-1.5" href="/index.html">Home</a>
+        <a data-require-auth="route" class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-colors" href="/pages/explore-consultants.html">Find Freelancers</a>
+        <a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-colors" href="/pages/how-it-works.html">How It Works</a>
         <a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-colors" href="#skill-categories">Freelancer Categories</a>
-        <a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-colors" href="pages/about.html">About</a>
+        <a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-3 py-1.5 transition-colors" href="/pages/about.html">About</a>
       </nav>
 
       <div class="flex items-center gap-2 sm:gap-space-sm shrink-0">
         <div id="public-auth-actions" class="flex items-center gap-2 sm:gap-space-sm">
-          <a class="hidden sm:inline-block font-label-md text-label-md text-on-surface hover:text-primary px-3 py-2 transition-colors" href="pages/login.html">Log In</a>
-          <a class="font-label-md text-label-md bg-primary-container text-on-primary hover:bg-primary transition-all duration-200 px-3 sm:px-space-md py-2.5 rounded-lg font-semibold shadow-sm whitespace-nowrap text-xs sm:text-sm" href="pages/register.html">Join SKILLNEST</a>
+          <a class="hidden sm:inline-block font-label-md text-label-md text-on-surface hover:text-primary px-3 py-2 transition-colors" href="/pages/login.html">Log In</a>
+          <a class="font-label-md text-label-md bg-primary-container text-on-primary hover:bg-primary transition-all duration-200 px-3 sm:px-space-md py-2.5 rounded-lg font-semibold shadow-sm whitespace-nowrap text-xs sm:text-sm" href="/pages/register.html">Join SKILLNEST</a>
         </div>
         <button id="public-mobile-menu-btn" type="button" class="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-lg text-on-surface hover:bg-surface-container transition-colors" aria-label="Toggle navigation menu">
           <span class="material-symbols-outlined">menu</span>
@@ -49,13 +50,13 @@
     <!-- Mobile Navigation Drawer -->
     <div id="public-mobile-menu" class="hidden lg:hidden bg-surface-container-lowest border-t border-surface-variant px-gutter-mobile py-space-md shadow-lg">
       <nav class="flex flex-col gap-1">
-        <a class="px-3 py-2.5 rounded-lg bg-secondary-container text-primary font-label-md font-semibold" href="index.html">Home</a>
-        <a data-require-auth="route" class="px-3 py-2.5 rounded-lg text-on-surface hover:bg-surface-container font-label-md" href="pages/explore-consultants.html">Find Freelancers</a>
-        <a class="px-3 py-2.5 rounded-lg text-on-surface hover:bg-surface-container font-label-md" href="pages/how-it-works.html">How It Works</a>
+        <a class="px-3 py-2.5 rounded-lg bg-secondary-container text-primary font-label-md font-semibold" href="/index.html">Home</a>
+        <a data-require-auth="route" class="px-3 py-2.5 rounded-lg text-on-surface hover:bg-surface-container font-label-md" href="/pages/explore-consultants.html">Find Freelancers</a>
+        <a class="px-3 py-2.5 rounded-lg text-on-surface hover:bg-surface-container font-label-md" href="/pages/how-it-works.html">How It Works</a>
         <a class="px-3 py-2.5 rounded-lg text-on-surface hover:bg-surface-container font-label-md" href="#skill-categories">Freelancer Categories</a>
-        <a class="px-3 py-2.5 rounded-lg text-on-surface hover:bg-surface-container font-label-md" href="pages/about.html">About</a>
+        <a class="px-3 py-2.5 rounded-lg text-on-surface hover:bg-surface-container font-label-md" href="/pages/about.html">About</a>
         <div class="border-t border-surface-variant my-1"></div>
-        <a class="px-3 py-2.5 rounded-lg text-primary font-label-md font-semibold hover:bg-surface-container" href="pages/login.html">Log In</a>
+        <a class="px-3 py-2.5 rounded-lg text-primary font-label-md font-semibold hover:bg-surface-container" href="/pages/login.html">Log In</a>
       </nav>
     </div>
   </header>
@@ -86,11 +87,11 @@
 
               <!-- CTAs -->
               <div class="flex flex-wrap items-center gap-space-sm mt-space-lg w-full sm:w-auto">
-                <a data-require-auth="route" class="inline-flex items-center justify-center gap-space-xs font-label-md text-label-md bg-primary-container text-on-primary hover:bg-primary transition-all duration-200 px-space-lg py-3.5 rounded-xl font-semibold shadow-md hover:shadow-lg group" href="pages/explore-consultants.html">
+                <a data-require-auth="route" class="inline-flex items-center justify-center gap-space-xs font-label-md text-label-md bg-primary-container text-on-primary hover:bg-primary transition-all duration-200 px-space-lg py-3.5 rounded-xl font-semibold shadow-md hover:shadow-lg group" href="/pages/explore-consultants.html">
                   <span>Find Freelancers</span>
                   <span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:translate-x-1">arrow_forward</span>
                 </a>
-                <a data-require-auth="freelancer-register" class="inline-flex items-center justify-center gap-space-xs font-label-md text-label-md bg-secondary-container text-on-secondary-container hover:bg-surface-container-highest transition-all duration-200 px-space-lg py-3.5 rounded-xl font-semibold" href="pages/consultant-dashboard.html">
+                <a data-require-auth="freelancer-register" class="inline-flex items-center justify-center gap-space-xs font-label-md text-label-md bg-secondary-container text-on-secondary-container hover:bg-surface-container-highest transition-all duration-200 px-space-lg py-3.5 rounded-xl font-semibold" href="/pages/consultant-dashboard.html">
                   <span class="material-symbols-outlined text-[18px]">work</span>
                   <span>Become a Freelancer</span>
                 </a>
@@ -159,7 +160,7 @@
                   </div>
 
                   <div class="mt-space-md flex items-center gap-space-sm">
-                    <a data-require-auth="route" href="pages/explore-consultants.html" class="w-full py-2.5 bg-primary text-on-primary rounded-xl font-label-md text-label-md font-semibold shadow-sm hover:bg-primary-container transition-colors text-center">
+                    <a data-require-auth="route" href="/pages/explore-consultants.html" class="w-full py-2.5 bg-primary text-on-primary rounded-xl font-label-md text-label-md font-semibold shadow-sm hover:bg-primary-container transition-colors text-center">
                       Find Freelancers
                     </a>
                   </div>
@@ -186,7 +187,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
-          <a data-require-auth="route" href="pages/explore-consultants.html" class="rounded-2xl bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+          <a data-require-auth="route" href="/pages/explore-consultants.html" class="rounded-2xl bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
             <div>
               <div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed mb-space-md">
                 <span class="material-symbols-outlined text-[26px]">manage_search</span>
@@ -202,7 +203,7 @@
             </div>
           </a>
 
-          <a data-require-auth="create-project" href="pages/consultation-request.html" class="rounded-2xl bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+          <a data-require-auth="create-project" href="/pages/consultation-request.html" class="rounded-2xl bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
             <div>
               <div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container mb-space-md">
                 <span class="material-symbols-outlined text-[26px]">work</span>
@@ -218,7 +219,7 @@
             </div>
           </a>
 
-          <a data-require-auth="route" href="pages/my-requests.html" class="rounded-2xl bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+          <a data-require-auth="route" href="/pages/my-requests.html" class="rounded-2xl bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
             <div>
               <div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-primary mb-space-md">
                 <span class="material-symbols-outlined text-[26px]">notifications_active</span>
@@ -234,7 +235,7 @@
             </div>
           </a>
 
-          <a data-require-auth="post-service" href="pages/consultant-dashboard.html" class="rounded-2xl bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+          <a data-require-auth="post-service" href="/pages/consultant-dashboard.html" class="rounded-2xl bg-surface-container-lowest p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
             <div>
               <div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed mb-space-md">
                 <span class="material-symbols-outlined text-[26px]">trending_up</span>
@@ -317,14 +318,14 @@
             <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-bold">Freelancer Categories</span>
             <h2 class="font-headline-lg text-headline-lg text-primary font-bold mt-1">Explore High-Demand Service Categories</h2>
           </div>
-          <a id="landing-category-count" data-require-auth="route" class="font-label-md text-label-md text-primary hover:text-primary-container font-semibold flex items-center gap-1" href="pages/explore-consultants.html">
+          <a id="landing-category-count" data-require-auth="route" class="font-label-md text-label-md text-primary hover:text-primary-container font-semibold flex items-center gap-1" href="/pages/explore-consultants.html">
             <span>Explore all services</span>
             <span class="material-symbols-outlined text-[16px]">chevron_right</span>
           </a>
         </div>
 
         <div id="landing-categories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
-          <a data-require-auth="route" class="group rounded-2xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all" href="pages/explore-consultants.html?category=Programming">
+          <a data-require-auth="route" class="group rounded-2xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all" href="/pages/explore-consultants.html?category=Programming">
             <div>
               <div class="flex items-center justify-between">
                 <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
@@ -341,7 +342,7 @@
             </div>
           </a>
 
-          <a data-require-auth="route" class="group rounded-2xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all" href="pages/explore-consultants.html?category=Web%20Development">
+          <a data-require-auth="route" class="group rounded-2xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all" href="/pages/explore-consultants.html?category=Web%20Development">
             <div>
               <div class="flex items-center justify-between">
                 <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
@@ -358,7 +359,7 @@
             </div>
           </a>
 
-          <a data-require-auth="route" class="group rounded-2xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all" href="pages/explore-consultants.html?category=Database%20Management">
+          <a data-require-auth="route" class="group rounded-2xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all" href="/pages/explore-consultants.html?category=Database%20Management">
             <div>
               <div class="flex items-center justify-between">
                 <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
@@ -375,7 +376,7 @@
             </div>
           </a>
 
-          <a data-require-auth="route" class="group rounded-2xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all" href="pages/explore-consultants.html?category=Computer%20Networking">
+          <a data-require-auth="route" class="group rounded-2xl bg-surface-container-lowest p-space-md flex flex-col justify-between shadow-sm hover:shadow-md transition-all" href="/pages/explore-consultants.html?category=Computer%20Networking">
             <div>
               <div class="flex items-center justify-between">
                 <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
@@ -405,7 +406,7 @@
                 Skilled student freelancers ready to take on projects, technical builds, and creative services.
               </p>
             </div>
-            <a data-require-auth="route" class="font-label-md text-label-md text-primary font-semibold flex items-center gap-1 hover:underline" href="pages/explore-consultants.html">
+            <a data-require-auth="route" class="font-label-md text-label-md text-primary font-semibold flex items-center gap-1 hover:underline" href="/pages/explore-consultants.html">
               <span>Find all freelancers</span>
               <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
             </a>
@@ -438,7 +439,7 @@
             </p>
           </div>
           <div class="shrink-0 mt-space-xs md:mt-0">
-            <a class="inline-flex items-center gap-1 font-label-md text-label-md px-space-md py-2.5 rounded-xl bg-surface-container-lowest text-primary hover:bg-surface transition-colors font-semibold shadow-xs" href="pages/about.html#honor-code">
+            <a class="inline-flex items-center gap-1 font-label-md text-label-md px-space-md py-2.5 rounded-xl bg-surface-container-lowest text-primary hover:bg-surface transition-colors font-semibold shadow-xs" href="/pages/about.html#honor-code">
               <span>Marketplace Standards</span>
               <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
             </a>
@@ -468,11 +469,11 @@
               Join SKILLNEST today to hire verified GPM student talent for your projects or offer your freelance services to clients.
             </p>
             <div class="flex flex-wrap items-center gap-space-sm mt-space-lg w-full sm:w-auto">
-              <a class="inline-flex items-center justify-center gap-space-xs font-label-md text-label-md bg-surface-container-lowest text-primary hover:bg-surface-container transition-all duration-200 px-space-lg py-3.5 rounded-xl font-bold shadow-md" href="pages/register.html">
+              <a class="inline-flex items-center justify-center gap-space-xs font-label-md text-label-md bg-surface-container-lowest text-primary hover:bg-surface-container transition-all duration-200 px-space-lg py-3.5 rounded-xl font-bold shadow-md" href="/pages/register.html">
                 <span>Join SKILLNEST</span>
                 <span class="material-symbols-outlined text-[18px]">how_to_reg</span>
               </a>
-              <a data-require-auth="route" class="inline-flex items-center justify-center gap-space-xs font-label-md text-label-md bg-primary-container text-on-primary hover:bg-surface-tint transition-all duration-200 px-space-lg py-3.5 rounded-xl font-semibold shadow-xs" href="pages/explore-consultants.html">
+              <a data-require-auth="route" class="inline-flex items-center justify-center gap-space-xs font-label-md text-label-md bg-primary-container text-on-primary hover:bg-surface-tint transition-all duration-200 px-space-lg py-3.5 rounded-xl font-semibold shadow-xs" href="/pages/explore-consultants.html">
                 <span class="material-symbols-outlined text-[18px]">library_books</span>
                 <span>Find Freelancers</span>
               </a>
@@ -500,25 +501,25 @@
 
         <div class="lg:col-span-3 flex flex-col gap-space-xs">
           <span class="font-label-md text-label-md text-on-surface font-semibold mb-space-xs">Marketplace</span>
-          <a data-require-auth="route" class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="pages/explore-consultants.html">Find Freelancers</a>
-          <a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="pages/how-it-works.html">How It Works</a>
-          <a data-require-auth="freelancer-register" class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="pages/consultant-dashboard.html">Become a Freelancer</a>
-          <a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="pages/about.html">About SKILLNEST</a>
+          <a data-require-auth="route" class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="/pages/explore-consultants.html">Find Freelancers</a>
+          <a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="/pages/how-it-works.html">How It Works</a>
+          <a data-require-auth="freelancer-register" class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="/pages/consultant-dashboard.html">Become a Freelancer</a>
+          <a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="/pages/about.html">About SKILLNEST</a>
         </div>
 
         <div class="lg:col-span-3 flex flex-col gap-space-xs">
           <span class="font-label-md text-label-md text-on-surface font-semibold mb-space-xs">Service Categories</span>
-          <a data-require-auth="route" class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="pages/explore-consultants.html?category=Programming">Programming &amp; Scripts</a>
-          <a data-require-auth="route" class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="pages/explore-consultants.html?category=Web%20Development">Web Development</a>
-          <a data-require-auth="route" class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="pages/explore-consultants.html?category=Database%20Management">Database &amp; SQL Systems</a>
-          <a data-require-auth="route" class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="pages/explore-consultants.html?category=Computer%20Networking">Networking &amp; Infrastructure</a>
+          <a data-require-auth="route" class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="/pages/explore-consultants.html?category=Programming">Programming &amp; Scripts</a>
+          <a data-require-auth="route" class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="/pages/explore-consultants.html?category=Web%20Development">Web Development</a>
+          <a data-require-auth="route" class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="/pages/explore-consultants.html?category=Database%20Management">Database &amp; SQL Systems</a>
+          <a data-require-auth="route" class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="/pages/explore-consultants.html?category=Computer%20Networking">Networking &amp; Infrastructure</a>
         </div>
 
         <div class="lg:col-span-2 flex flex-col gap-space-xs">
           <span class="font-label-md text-label-md text-on-surface font-semibold mb-space-xs">Account &amp; Trust</span>
-          <a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="pages/login.html">Log In</a>
-          <a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="pages/register.html">Register</a>
-          <a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="pages/about.html#honor-code">Code of Conduct</a>
+          <a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="/pages/login.html">Log In</a>
+          <a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="/pages/register.html">Register</a>
+          <a class="font-body-md text-body-md hover:text-primary transition-colors py-0.5" href="/pages/about.html#honor-code">Code of Conduct</a>
         </div>
       </div>
 
@@ -535,10 +536,10 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/config.js"></script>
-  <script src="js/supabase.js"></script>
-  <script src="js/common.js"></script>
-  <script src="js/landing.js"></script>
+  <script src="/js/config.js"></script>
+  <script src="/js/supabase.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/landing.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       window.SkillnestLanding.initLandingPage();
